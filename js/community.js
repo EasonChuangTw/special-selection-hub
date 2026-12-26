@@ -1,0 +1,408 @@
+/**
+ * 特殊選才資訊與交叉查榜平台 - 歷年名額趨勢圖（落點分析）與學長姐面試考古題分享牆
+ * 依 AGENTS.md 規範：所有展示樣本明確標示為「介面展示範例（非官方統計／非真實投稿）」。
+ */
+
+const COMMUNITY_STORAGE_KEY = "sshub_interview_posts_v1";
+
+// 介面展示用歷年趨勢範例（當資料庫尚未匯入多年度官方簡章時顯示，明確標示非官方統計）
+const DEMO_TREND_SERIES = [
+    { year: "113", totalQuota: 148, infoQuota: 54, bizQuota: 46, eeQuota: 48, avgReviewWeight: 48, note: "【範例】實作專題與乙級證照權重平穩" },
+    { year: "114", totalQuota: 162, infoQuota: 62, bizQuota: 50, eeQuota: 50, avgReviewWeight: 46, note: "【範例】資管／資工名額小幅成長，面試實作比重提高" },
+    { year: "115", totalQuota: 176, infoQuota: 70, bizQuota: 52, eeQuota: 54, avgReviewWeight: 45, note: "【範例】APCS 與開源作品集採計校系增加" },
+    { year: "116", totalQuota: 188, infoQuota: 76, bizQuota: 55, eeQuota: 57, avgReviewWeight: 44, note: "【範例】聯招改為每人最多選報 6 校系，志願分散度預期提升" }
+];
+
+const DEMO_INTERVIEW_POSTS = [
+    {
+        id: "demo-exp-1",
+        year: "115",
+        category: "資訊與資管類",
+        school: "國立臺灣科技大學",
+        department: "資訊管理系",
+        resultTag: "正取經驗範例",
+        questions: [
+            "請用 3 分鐘介紹你最得意的一個實作專案，以及你在團隊中負責的核心模組？",
+            "如果系統同時有 500 位同學查榜，你會怎麼設計資料庫索引與權限控管？",
+            "備審裡提到參加全國技藝競賽，當時遇到最棘手的 bug 是怎麼解決的？"
+        ],
+        tips: "【展示範例】面試官很重視作品是否真的是自己寫的，建議把 GitHub 專案整理好架構圖，現場能流暢講解遇到的問題與改進方法。",
+        isDemo: true,
+        createdAt: "2026-12-20"
+    },
+    {
+        id: "demo-exp-2",
+        year: "115",
+        category: "資訊與資管類",
+        school: "國立臺北科技大學",
+        department: "資訊工程系",
+        resultTag: "面試範例",
+        questions: [
+            "現場白板／口頭追問：時間複雜度 O(n log n) 與 O(n^2) 在實務資料量下的差異？",
+            "請說明你在資安或程式競賽中印象最深的一題解題思路。",
+            "進來資工系後，大一最想修的課程或想加入哪個實驗室？"
+        ],
+        tips: "【展示範例】APCS 與競賽題目容易被深入追問細節，考前記得重看自己得獎作品的程式碼，避免一問三不知。",
+        isDemo: true,
+        createdAt: "2026-12-18"
+    },
+    {
+        id: "demo-exp-3",
+        year: "114",
+        category: "商管類",
+        school: "國立臺北商業大學",
+        department: "資訊管理系",
+        resultTag: "書審與口試範例",
+        questions: [
+            "為什麼選擇特殊選才而不是統測甄選？你認為自己最大的專長是什麼？",
+            "商業簡報競賽中，如何把複雜的市場數據轉化成評審一眼看懂的圖表？",
+            "英文自我介紹 1 分鐘，並回答多益備考過程。"
+        ],
+        tips: "【展示範例】商管與資管跨領域校系很看重表達邏輯與簡報力，備審目錄頁建議放一頁「個人能力與佐證一覽表」。",
+        isDemo: true,
+        createdAt: "2026-12-15"
+    },
+    {
+        id: "demo-exp-4",
+        year: "115",
+        category: "電機電子類",
+        school: "國立臺北科技大學",
+        department: "電機工程系",
+        resultTag: "實作口試範例",
+        questions: [
+            "請講解你作品中感測器與微控制器的接線方式及除錯經驗。",
+            "數位電子乙級術科檢定準備過程中，最難克服的關卡是什麼？"
+        ],
+        tips: "【展示範例】電機電子類強烈建議把實習電路板或機器人運作短片放進雲端 QR Code 貼在備審資料中。",
+        isDemo: true,
+        createdAt: "2026-12-12"
+    }
+];
+
+const communityState = {
+    userPosts: [],
+    categoryFilter: "all",
+    searchKeyword: "",
+    placementScore: 2
+};
+
+function loadCommunityStorage() {
+    try {
+        const raw = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        communityState.userPosts = Array.isArray(parsed) ? parsed : [];
+    } catch {
+        communityState.userPosts = [];
+    }
+}
+
+function saveCommunityStorage() {
+    try {
+        localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(communityState.userPosts));
+    } catch {}
+}
+
+function setPlacementLevel(score) {
+    communityState.placementScore = Number(score) || 1;
+    renderTrendsAndPlacement();
+}
+
+function renderTrendsAndPlacement() {
+    const chartContainer = document.getElementById("insights-trend-chart");
+    const placementContainer = document.getElementById("insights-placement-grid");
+    const modeLabel = document.getElementById("insights-trend-badge");
+    if (!chartContainer || !placementContainer) return;
+
+    // 檢查是否有足夠的正式資料庫簡章，否則明確使用介面趨勢範例
+    const dbBrochures = Array.isArray(appState.brochures) ? appState.brochures : [];
+    const hasOfficialMultiYear = dbBrochures.length >= 4;
+
+    let series = DEMO_TREND_SERIES;
+    if (hasOfficialMultiYear) {
+        const byYear = new Map();
+        for (const b of dbBrochures) {
+            const y = String(b.academic_year || "未標註");
+            const cur = byYear.get(y) || { year: y, totalQuota: 0, infoQuota: 0, bizQuota: 0, eeQuota: 0, avgReviewWeight: 50, note: "統計自 Supabase public.brochures" };
+            const q = Number(b.quota) || 0;
+            cur.totalQuota += q;
+            if (String(b.category).includes("資")) cur.infoQuota += q;
+            else if (String(b.category).includes("商")) cur.bizQuota += q;
+            else cur.eeQuota += q;
+            byYear.set(y, cur);
+        }
+        series = Array.from(byYear.values()).sort((a, b) => Number(a.year) - Number(b.year));
+        if (modeLabel) {
+            modeLabel.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold";
+            modeLabel.innerHTML = `<i class="ph-fill ph-database"></i> 統計自 Supabase 正式簡章`;
+        }
+    } else if (modeLabel) {
+        modeLabel.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold";
+        modeLabel.innerHTML = `<i class="ph-fill ph-flask"></i> 介面趨勢模擬範例（非官方統計，待匯入歷年簡章後自動切換）`;
+    }
+
+    const maxQuota = Math.max(...series.map(s => s.totalQuota), 1);
+
+    chartContainer.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+            <div class="lg:col-span-7 space-y-3">
+                <div class="grid grid-cols-${Math.min(4, series.length)} gap-3 items-end h-52 pt-4 px-2 bg-slate-50/70 rounded-2xl border border-slate-200/80">
+                    ${series.map(s => {
+                        const totalH = Math.max(18, Math.round((s.totalQuota / maxQuota) * 140));
+                        const infoPct = s.totalQuota ? Math.round((s.infoQuota / s.totalQuota) * 100) : 33;
+                        const bizPct = s.totalQuota ? Math.round((s.bizQuota / s.totalQuota) * 100) : 33;
+                        const eePct = Math.max(0, 100 - infoPct - bizPct);
+                        return `
+                            <div class="flex flex-col items-center justify-end gap-1.5 h-full pb-2">
+                                <div class="text-xs font-extrabold text-indigo-700">${s.totalQuota} 名</div>
+                                <div class="w-10 sm:w-12 rounded-xl overflow-hidden shadow-xs flex flex-col justify-end border border-white/60" style="height: ${totalH}px" title="${escapeHtml(s.year)}學年度 總名額 ${s.totalQuota} 名">
+                                    <div style="height: ${eePct}%" class="bg-sky-400"></div>
+                                    <div style="height: ${bizPct}%" class="bg-amber-400"></div>
+                                    <div style="height: ${infoPct}%" class="bg-indigo-600"></div>
+                                </div>
+                                <div class="text-xs font-bold text-slate-700">${escapeHtml(s.year)} 年</div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-1">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600"></span> 資訊資管</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> 商管類</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-400"></span> 電機電子／其他</span>
+                    </div>
+                    <span>柱狀高度依各年度總招生名額比例繪製</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-2.5">
+                ${series.map(s => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs flex items-start justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-slate-900">${escapeHtml(s.year)} 學年度 · 共 ${s.totalQuota} 名</div>
+                            <div class="text-slate-500 mt-0.5">${escapeHtml(s.note)}</div>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[11px] text-indigo-700 font-semibold">書審約 ${s.avgReviewWeight}%</span>
+                    </div>
+                `).join("")}
+            </div>
+        </div>
+    `;
+
+    // 落點區間參考（依使用者背景強度分類現有簡章／範例）
+    const sampleRows = dbBrochures.length > 0 ? dbBrochures : (window.DEMO_BROCHURES || []).map(b => ({
+        id: `demo-${b.id}`,
+        academic_year: b.year,
+        school_name: b.school,
+        department_name: b.department,
+        quota: b.quota,
+        qualification_tags: b.tags || [],
+        min_standard: b.minStandard,
+        is_demo: true
+    }));
+
+    const score = communityState.placementScore; // 1: 基礎證照, 2: 全國優勝/乙級/APCS, 3: 金手前3/技能前5/多項實作
+    const buckets = { dream: [], target: [], safe: [] };
+
+    sampleRows.forEach(item => {
+        const tagCount = (item.qualification_tags || []).length;
+        const quota = Number(item.quota) || 2;
+        // 簡易示範落點評分模型（名額越少、頂尖門檻標籤越多難度越高）
+        const difficulty = (quota <= 3 ? 2 : 1) + (tagCount >= 4 ? 1 : 0);
+        if (score < difficulty) buckets.dream.push(item);
+        else if (score === difficulty) buckets.target.push(item);
+        else buckets.safe.push(item);
+    });
+
+    const renderBucket = (title, badgeCls, icon, desc, items) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badgeCls}">
+                    <i class="ph-duotone ${icon} text-sm"></i> ${title}
+                </span>
+                <span class="text-xs font-bold text-slate-500">${items.length} 校系</span>
+            </div>
+            <p class="text-[11px] text-slate-500">${desc}</p>
+            <div class="space-y-2 max-h-56 overflow-y-auto thin-scroll pr-1">
+                ${items.length === 0
+                    ? `<div class="p-3 rounded-xl bg-slate-50 text-center text-xs text-slate-400">目前強度條件下無此區間校系</div>`
+                    : items.map(it => `
+                        <div class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70 text-xs">
+                            <div class="font-bold text-slate-900">${escapeHtml(it.school_name)} <span class="text-indigo-600">${escapeHtml(it.department_name)}</span></div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(it.academic_year)} 年 · 名額 ${escapeHtml(it.quota)} 名 ${it.is_demo ? "· 模擬樣本" : ""}</div>
+                        </div>
+                    `).join("")
+                }
+            </div>
+        </div>
+    `;
+
+    placementContainer.innerHTML = `
+        ${renderBucket("夢幻衝刺", "bg-rose-50 text-rose-700 border-rose-200", "ph-flame", "名額精簡或競爭門檻高，建議搭配亮眼作品集衝刺。", buckets.dream)}
+        ${renderBucket("目標校系", "bg-indigo-50 text-indigo-700 border-indigo-200", "ph-target", "條件契合度佳，適合作為主要備審與面試重點準備。", buckets.target)}
+        ${renderBucket("安全保底", "bg-emerald-50 text-emerald-700 border-emerald-200", "ph-shield-check", "條件具明顯優勢，建議配置 1～2 所降低落榜風險。", buckets.safe)}
+    `;
+
+    document.querySelectorAll(".placement-lvl-btn").forEach(btn => {
+        const active = Number(btn.dataset.lvl) === score;
+        btn.className = active
+            ? "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition"
+            : "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+    });
+}
+
+function setInterviewCategoryFilter(cat) {
+    communityState.categoryFilter = cat;
+    renderInterviewWall();
+}
+
+function handleInterviewSearch(val) {
+    communityState.searchKeyword = val.trim();
+    renderInterviewWall();
+}
+
+function handleInterviewSubmit(event) {
+    event.preventDefault();
+    const school = document.getElementById("exp-school").value.trim();
+    const dept = document.getElementById("exp-dept").value.trim();
+    const year = document.getElementById("exp-year").value;
+    const category = document.getElementById("exp-category").value;
+    const resultTag = document.getElementById("exp-result").value.trim() || "匿名分享";
+    const questionsRaw = document.getElementById("exp-questions").value.trim();
+    const tips = document.getElementById("exp-tips").value.trim();
+
+    if (!school || !dept || !questionsRaw) {
+        showToast("請填寫學校、科系與至少一題面試題目。", "warning");
+        return;
+    }
+
+    const questions = questionsRaw.split(/\r?\n/).map(q => q.trim()).filter(Boolean);
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+    communityState.userPosts.unshift({
+        id: `user-exp-${Date.now()}`,
+        year,
+        category,
+        school,
+        department: dept,
+        resultTag,
+        questions,
+        tips,
+        isDemo: false,
+        isLocalUser: true,
+        createdAt: today
+    });
+    saveCommunityStorage();
+    event.target.reset();
+    renderInterviewWall();
+    showToast("已新增你的匿名面試經驗（暫存於本機，並可複製提交給管理員審核上架）！", "success");
+}
+
+function deleteUserInterviewPost(id) {
+    communityState.userPosts = communityState.userPosts.filter(p => p.id !== id);
+    saveCommunityStorage();
+    renderInterviewWall();
+    showToast("已刪除該筆本機投稿。", "info");
+}
+
+async function copyInterviewPost(id) {
+    const all = [...communityState.userPosts, ...DEMO_INTERVIEW_POSTS];
+    const post = all.find(p => p.id === id);
+    if (!post) return;
+    const text = [
+        `【特殊選才面試考古題分享】${post.year}學年度 ${post.school} ${post.department}（${post.resultTag}）`,
+        "面試題目：",
+        ...post.questions.map((q, i) => `${i + 1}. ${q}`),
+        post.tips ? `備審與面試建議：${post.tips}` : ""
+    ].filter(Boolean).join("\n");
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製面試題庫內容！", "success");
+    } catch {
+        showToast("瀏覽器不支援自動複製，請手動選取文字。", "warning");
+    }
+}
+
+function renderInterviewWall() {
+    const container = document.getElementById("interview-wall-list");
+    if (!container) return;
+
+    const allPosts = [...communityState.userPosts, ...DEMO_INTERVIEW_POSTS];
+    const filtered = allPosts.filter(p => {
+        const matchCat = communityState.categoryFilter === "all" || p.category === communityState.categoryFilter;
+        const matchKw = !communityState.searchKeyword || (
+            typeof matchesSmartSearch === "function"
+                ? matchesSmartSearch([p.school, p.department, p.category, p.tips, ...(p.questions || [])], communityState.searchKeyword)
+                : `${p.school} ${p.department} ${p.tips}`.toLowerCase().includes(communityState.searchKeyword.toLowerCase())
+        );
+        return matchCat && matchKw;
+    });
+
+    document.querySelectorAll(".exp-cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === communityState.categoryFilter;
+        btn.className = active
+            ? "exp-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition"
+            : "exp-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition";
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl border border-slate-200 bg-white text-center text-xs text-slate-500">找不到符合條件的面試考古題或經驗分享。</div>`;
+        return;
+    }
+
+    container.innerHTML = filtered.map(post => `
+        <article class="bg-white rounded-2xl border ${post.isLocalUser ? "border-indigo-300 ring-1 ring-indigo-100" : "border-slate-200/90"} p-5 shadow-xs flex flex-col justify-between gap-4 card-hover">
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">${escapeHtml(post.year)} 學年度</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${escapeHtml(post.category)}</span>
+                        ${post.isDemo
+                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">展示範例</span>`
+                            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">我的匿名投稿</span>`
+                        }
+                    </div>
+                    <span class="text-[11px] text-slate-400 font-mono">${escapeHtml(post.createdAt)}</span>
+                </div>
+
+                <div>
+                    <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(post.school)} <span class="text-indigo-600">${escapeHtml(post.department)}</span></h4>
+                    <div class="text-xs text-emerald-700 font-semibold mt-0.5">${escapeHtml(post.resultTag)}</div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-500 flex items-center gap-1">
+                        <i class="ph-duotone ph-chats-circle text-indigo-500 text-sm"></i> 面試考古題紀錄
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700 leading-relaxed">
+                        ${(post.questions || []).map(q => `<li>${escapeHtml(q)}</li>`).join("")}
+                    </ol>
+                </div>
+
+                ${post.tips ? `<p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">備審與準備心得：</strong>${escapeHtml(post.tips)}</p>` : ""}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
+                <button onclick="copyInterviewPost('${escapeHtml(post.id)}')" class="text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-1">
+                    <i class="ph-bold ph-copy"></i> 複製題目與心得
+                </button>
+                ${post.isLocalUser ? `
+                    <button onclick="deleteUserInterviewPost('${escapeHtml(post.id)}')" class="text-slate-400 hover:text-rose-600 inline-flex items-center gap-1">
+                        <i class="ph ph-trash"></i> 刪除
+                    </button>
+                ` : ""}
+            </div>
+        </article>
+    `).join("");
+}
+
+function renderInsightsTab() {
+    renderTrendsAndPlacement();
+    renderInterviewWall();
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+    loadCommunityStorage();
+    renderInsightsTab();
+});
