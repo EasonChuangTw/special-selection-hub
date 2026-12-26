@@ -1,0 +1,71 @@
+/* 特殊選才資訊與交叉查榜平台 - 精緻介面樣式 */
+:root {
+    --surface-bg: #f6f8fc;
+    --card-border: #e2e8f0;
+}
+
+body {
+    background-color: var(--surface-bg);
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.05), transparent 32%);
+    color: #0f172a;
+}
+
+.fade-in {
+    animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-hover {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+.qual-option:has(input:checked) {
+    border-color: #6366f1;
+    background-color: #eef2ff;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 細緻捲軸 */
+.thin-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
