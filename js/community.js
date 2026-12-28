@@ -113,31 +113,46 @@ function renderTrendsAndPlacement() {
     const modeLabel = document.getElementById("insights-trend-badge");
     if (!chartContainer || !placementContainer) return;
 
-    // 檢查是否有足夠的正式資料庫簡章，否則明確使用介面趨勢範例
-    const dbBrochures = Array.isArray(appState.brochures) ? appState.brochures : [];
-    const hasOfficialMultiYear = dbBrochures.length >= 4;
+    // 優先使用 Supabase 或官方 JSON（2,692 筆 JCTV 113-116 正式簡章）
+    const activeInfo = typeof getActiveBrochures === "function" ? getActiveBrochures() : { rows: [], isDemoFallback: true };
+    const officialRows = !activeInfo.isDemoFallback && Array.isArray(activeInfo.rows) ? activeInfo.rows : [];
+    const hasOfficialMultiYear = officialRows.length >= 20;
 
     let series = DEMO_TREND_SERIES;
     if (hasOfficialMultiYear) {
         const byYear = new Map();
-        for (const b of dbBrochures) {
+        for (const b of officialRows) {
             const y = String(b.academic_year || "未標註");
-            const cur = byYear.get(y) || { year: y, totalQuota: 0, infoQuota: 0, bizQuota: 0, eeQuota: 0, avgReviewWeight: 50, note: "統計自 Supabase public.brochures" };
+            const cur = byYear.get(y) || { year: y, deptCount: 0, totalQuota: 0, infoQuota: 0, bizQuota: 0, eeQuota: 0, reviewSum: 0, reviewCnt: 0 };
             const q = Number(b.quota) || 0;
+            cur.deptCount += 1;
             cur.totalQuota += q;
-            if (String(b.category).includes("資")) cur.infoQuota += q;
-            else if (String(b.category).includes("商")) cur.bizQuota += q;
+            const cat = String(b.category || "");
+            if (cat.includes("資")) cur.infoQuota += q;
+            else if (cat.includes("商")) cur.bizQuota += q;
             else cur.eeQuota += q;
+
+            const m = String(b.min_standard || "").match(/(?:備審|書面|體驗學習)[^\d]{0,12}(\d{1,3})\s*%/);
+            if (m) {
+                cur.reviewSum += Number(m[1]);
+                cur.reviewCnt += 1;
+            }
             byYear.set(y, cur);
         }
-        series = Array.from(byYear.values()).sort((a, b) => Number(a.year) - Number(b.year));
+        series = Array.from(byYear.values())
+            .sort((a, b) => Number(a.year) - Number(b.year))
+            .map(s => ({
+                ...s,
+                avgReviewWeight: s.reviewCnt > 0 ? Math.round(s.reviewSum / s.reviewCnt) : 50,
+                note: `官方收錄 ${s.deptCount} 個招生校系組別（資管資工 ${s.infoQuota} 名、商管 ${s.bizQuota} 名、其他學群 ${s.eeQuota} 名）`
+            }));
         if (modeLabel) {
-            modeLabel.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold";
-            modeLabel.innerHTML = `<i class="ph-fill ph-database"></i> 統計自 Supabase 正式簡章`;
+            modeLabel.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold";
+            modeLabel.innerHTML = `<i class="ph-fill ph-seal-check text-emerald-600"></i> 真實官方統計 · JCTV 113～116 學年度（共 ${officialRows.length.toLocaleString()} 個校系組別）`;
         }
     } else if (modeLabel) {
         modeLabel.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold";
-        modeLabel.innerHTML = `<i class="ph-fill ph-flask"></i> 介面趨勢模擬範例（非官方統計，待匯入歷年簡章後自動切換）`;
+        modeLabel.innerHTML = `<i class="ph-fill ph-flask"></i> 介面趨勢模擬範例（非官方統計，待載入歷年簡章後自動切換）`;
     }
 
     const maxQuota = Math.max(...series.map(s => s.totalQuota), 1);
@@ -145,19 +160,19 @@ function renderTrendsAndPlacement() {
     chartContainer.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
             <div class="lg:col-span-7 space-y-3">
-                <div class="grid grid-cols-${Math.min(4, series.length)} gap-3 items-end h-52 pt-4 px-2 bg-slate-50/70 rounded-2xl border border-slate-200/80">
+                <div class="grid grid-cols-${Math.min(4, series.length)} gap-3 items-end h-56 pt-4 px-3 bg-[#faf9f5] rounded-2xl border border-[#e6e3da]">
                     ${series.map(s => {
-                        const totalH = Math.max(18, Math.round((s.totalQuota / maxQuota) * 140));
+                        const totalH = Math.max(22, Math.round((s.totalQuota / maxQuota) * 145));
                         const infoPct = s.totalQuota ? Math.round((s.infoQuota / s.totalQuota) * 100) : 33;
                         const bizPct = s.totalQuota ? Math.round((s.bizQuota / s.totalQuota) * 100) : 33;
                         const eePct = Math.max(0, 100 - infoPct - bizPct);
                         return `
                             <div class="flex flex-col items-center justify-end gap-1.5 h-full pb-2">
-                                <div class="text-xs font-extrabold text-indigo-700">${s.totalQuota} 名</div>
-                                <div class="w-10 sm:w-12 rounded-xl overflow-hidden shadow-xs flex flex-col justify-end border border-white/60" style="height: ${totalH}px" title="${escapeHtml(s.year)}學年度 總名額 ${s.totalQuota} 名">
-                                    <div style="height: ${eePct}%" class="bg-sky-400"></div>
+                                <div class="text-xs font-extrabold text-teal-800">${s.totalQuota.toLocaleString()} 名</div>
+                                <div class="w-11 sm:w-14 rounded-xl overflow-hidden shadow-xs flex flex-col justify-end border border-white/70" style="height: ${totalH}px" title="${escapeHtml(s.year)}學年度 總名額 ${s.totalQuota} 名">
+                                    <div style="height: ${eePct}%" class="bg-sky-500/80"></div>
                                     <div style="height: ${bizPct}%" class="bg-amber-400"></div>
-                                    <div style="height: ${infoPct}%" class="bg-indigo-600"></div>
+                                    <div style="height: ${infoPct}%" class="bg-teal-700"></div>
                                 </div>
                                 <div class="text-xs font-bold text-slate-700">${escapeHtml(s.year)} 年</div>
                             </div>
@@ -166,55 +181,60 @@ function renderTrendsAndPlacement() {
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-1">
                     <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600"></span> 資訊資管</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> 商管類</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-400"></span> 電機電子／其他</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-teal-700"></span> 資訊資管</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> 商管財經</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-500/80"></span> 電機工程與其他</span>
                     </div>
-                    <span>柱狀高度依各年度總招生名額比例繪製</span>
+                    <span>柱狀高度依各年度總招生名額繪製</span>
                 </div>
             </div>
 
             <div class="lg:col-span-5 space-y-2.5">
                 ${series.map(s => `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs flex items-start justify-between gap-3">
+                    <div class="p-3.5 rounded-xl bg-[#faf9f5] border border-[#e6e3da] text-xs flex items-start justify-between gap-3">
                         <div>
-                            <div class="font-bold text-slate-900">${escapeHtml(s.year)} 學年度 · 共 ${s.totalQuota} 名</div>
-                            <div class="text-slate-500 mt-0.5">${escapeHtml(s.note)}</div>
+                            <div class="font-bold text-slate-900">${escapeHtml(s.year)} 學年度 · 共 ${s.totalQuota.toLocaleString()} 名</div>
+                            <div class="text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(s.note)}</div>
                         </div>
-                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[11px] text-indigo-700 font-semibold">書審約 ${s.avgReviewWeight}%</span>
+                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-white border border-[#e6e3da] font-mono text-[11px] text-teal-800 font-semibold">書審均 ${s.avgReviewWeight}%</span>
                     </div>
                 `).join("")}
             </div>
         </div>
     `;
 
-    // 落點區間參考（依使用者背景強度分類現有簡章／範例）
-    const sampleRows = dbBrochures.length > 0 ? dbBrochures : (window.DEMO_BROCHURES || []).map(b => ({
-        id: `demo-${b.id}`,
-        academic_year: b.year,
-        school_name: b.school,
-        department_name: b.department,
-        quota: b.quota,
-        qualification_tags: b.tags || [],
-        min_standard: b.minStandard,
-        is_demo: true
-    }));
+    // 落點區間參考（優先篩選最新 116 學年度技職特才正式簡章）
+    const latest116 = officialRows.filter(r => String(r.academic_year) === "116" && !String(r.channel).includes("青年儲蓄"));
+    const sampleRows = latest116.length > 0
+        ? latest116
+        : officialRows.length > 0
+            ? officialRows.slice(0, 60)
+            : (window.DEMO_BROCHURES || []).map(b => ({
+                id: `demo-${b.id}`,
+                academic_year: b.year,
+                school_name: b.school,
+                department_name: b.department,
+                quota: b.quota,
+                qualification_tags: b.tags || [],
+                min_standard: b.minStandard,
+                is_demo: true
+            }));
 
-    const score = communityState.placementScore; // 1: 基礎證照, 2: 全國優勝/乙級/APCS, 3: 金手前3/技能前5/多項實作
+    const score = communityState.placementScore;
     const buckets = { dream: [], target: [], safe: [] };
 
     sampleRows.forEach(item => {
         const tagCount = (item.qualification_tags || []).length;
         const quota = Number(item.quota) || 2;
-        // 簡易示範落點評分模型（名額越少、頂尖門檻標籤越多難度越高）
-        const difficulty = (quota <= 3 ? 2 : 1) + (tagCount >= 4 ? 1 : 0);
+        const isTopNational = /臺灣科技大學|臺北科技大學|雲林科技大學|高雄科技大學|臺北商業大學|臺灣大學|清華大學|陽明交通大學|成功大學|政治大學|中央大學/.test(item.school_name || "");
+        const difficulty = (isTopNational ? 2 : 1) + (quota <= 2 ? 1 : 0) + (tagCount >= 3 ? 0 : 0);
         if (score < difficulty) buckets.dream.push(item);
         else if (score === difficulty) buckets.target.push(item);
         else buckets.safe.push(item);
     });
 
     const renderBucket = (title, badgeCls, icon, desc, items) => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <div class="rounded-2xl border border-[#e6e3da] bg-white p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badgeCls}">
                     <i class="ph-duotone ${icon} text-sm"></i> ${title}
@@ -222,31 +242,35 @@ function renderTrendsAndPlacement() {
                 <span class="text-xs font-bold text-slate-500">${items.length} 校系</span>
             </div>
             <p class="text-[11px] text-slate-500">${desc}</p>
-            <div class="space-y-2 max-h-56 overflow-y-auto thin-scroll pr-1">
+            <div class="space-y-2 max-h-60 overflow-y-auto thin-scroll pr-1">
                 ${items.length === 0
-                    ? `<div class="p-3 rounded-xl bg-slate-50 text-center text-xs text-slate-400">目前強度條件下無此區間校系</div>`
-                    : items.map(it => `
-                        <div class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70 text-xs">
-                            <div class="font-bold text-slate-900">${escapeHtml(it.school_name)} <span class="text-indigo-600">${escapeHtml(it.department_name)}</span></div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(it.academic_year)} 年 · 名額 ${escapeHtml(it.quota)} 名 ${it.is_demo ? "· 模擬樣本" : ""}</div>
+                    ? `<div class="p-3 rounded-xl bg-[#faf9f5] text-center text-xs text-slate-400">目前強度條件下無此區間校系</div>`
+                    : items.slice(0, 15).map(it => `
+                        <div class="p-2.5 rounded-xl bg-[#faf9f5] border border-[#e6e3da] text-xs flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="font-bold text-slate-900 truncate">${escapeHtml(it.school_name)} <span class="text-teal-700">${escapeHtml(it.department_name)}</span></div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(it.academic_year)} 年 · 名額 ${escapeHtml(it.quota)} 名 ${it.is_demo ? "· 模擬樣本" : "· 官方"}</div>
+                            </div>
+                            <button onclick="openBrochureModal('${escapeHtml(String(it.id))}')" class="shrink-0 text-[11px] font-semibold text-teal-700 hover:underline">詳情</button>
                         </div>
                     `).join("")
                 }
+                ${items.length > 15 ? `<div class="text-center text-[11px] text-slate-400 pt-1">僅列出前 15 所，完整共 ${items.length} 校系</div>` : ""}
             </div>
         </div>
     `;
 
     placementContainer.innerHTML = `
-        ${renderBucket("夢幻衝刺", "bg-rose-50 text-rose-700 border-rose-200", "ph-flame", "名額精簡或競爭門檻高，建議搭配亮眼作品集衝刺。", buckets.dream)}
-        ${renderBucket("目標校系", "bg-indigo-50 text-indigo-700 border-indigo-200", "ph-target", "條件契合度佳，適合作為主要備審與面試重點準備。", buckets.target)}
-        ${renderBucket("安全保底", "bg-emerald-50 text-emerald-700 border-emerald-200", "ph-shield-check", "條件具明顯優勢，建議配置 1～2 所降低落榜風險。", buckets.safe)}
+        ${renderBucket("夢幻衝刺", "bg-rose-50 text-rose-700 border-rose-200", "ph-flame", "頂尖國立或名額極少（≤2 名），建議搭配亮眼競賽／作品集衝刺。", buckets.dream)}
+        ${renderBucket("目標校系", "bg-teal-50 text-teal-800 border-teal-200", "ph-target", "條件契合度佳，適合作為主要備審與面試重點準備。", buckets.target)}
+        ${renderBucket("安全保底", "bg-emerald-50 text-emerald-700 border-emerald-200", "ph-shield-check", "條件具明顯優勢或名額較充裕，建議配置 1～2 所降低落榜風險。", buckets.safe)}
     `;
 
     document.querySelectorAll(".placement-lvl-btn").forEach(btn => {
         const active = Number(btn.dataset.lvl) === score;
         btn.className = active
-            ? "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition"
-            : "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+            ? "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white shadow-xs transition"
+            : "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700 transition";
     });
 }
 
