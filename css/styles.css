@@ -1,15 +1,57 @@
-/* 特殊選才資訊與交叉查榜平台 - 精緻介面樣式 */
+/* 特殊選才資訊與交叉查榜平台 — 舒緩青嵐 × 溫潤紙感配色系統 */
 :root {
-    --surface-bg: #f6f8fc;
-    --card-border: #e2e8f0;
+    --surface-bg: #f6f5f0;
+    --surface-card: #ffffff;
+    --surface-soft: #faf9f5;
+    --border-hairline: #e7e4dc;
+    --ink-primary: #1f2933;
+    --ink-secondary: #52606d;
+    --brand-primary: #0f766e;
+    --brand-primary-hover: #115e59;
+    --brand-soft: #eefaf8;
+    --brand-border: #b8e3dc;
 }
 
 body {
     background-color: var(--surface-bg);
     background-image:
-        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.06), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.05), transparent 32%);
-    color: #0f172a;
+        radial-gradient(circle at 8% 0%, rgba(15, 118, 110, 0.055), transparent 38%),
+        radial-gradient(circle at 92% 6%, rgba(217, 119, 6, 0.045), transparent 34%);
+    color: var(--ink-primary);
+    line-height: 1.65;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 讓既有 indigo 元件柔順統一為護眼深青嵐色系，避免高飽和藍紫刺眼 */
+.bg-indigo-600 { background-color: #0f766e !important; }
+.hover\:bg-indigo-700:hover { background-color: #115e59 !important; }
+.text-indigo-600 { color: #0f766e !important; }
+.text-indigo-700 { color: #115e59 !important; }
+.hover\:text-indigo-600:hover { color: #0f766e !important; }
+.hover\:text-indigo-800:hover { color: #134e4a !important; }
+.bg-indigo-50 { background-color: #eefaf8 !important; }
+.bg-indigo-100 { background-color: #d6f3ee !important; }
+.border-indigo-100 { border-color: #d6f3ee !important; }
+.border-indigo-200 { border-color: #b8e3dc !important; }
+.hover\:border-indigo-300:hover { border-color: #5eb5a6 !important; }
+.ring-indigo-100 { --tw-ring-color: #d6f3ee !important; }
+
+/* 柔化卡片邊框與微陰影，久看不疲勞 */
+.border-slate-200,
+.border-slate-200\/90,
+.border-slate-200\/80 {
+    border-color: #e6e3da !important;
+}
+
+.bg-slate-50,
+.bg-slate-50\/70,
+.bg-slate-50\/80,
+.bg-slate-50\/90 {
+    background-color: #faf9f5 !important;
+}
+
+.shadow-xs {
+    box-shadow: 0 2px 10px -2px rgba(28, 37, 44, 0.045), 0 1px 3px rgba(28, 37, 44, 0.03);
 }
 
 .fade-in {
@@ -28,18 +70,43 @@ body {
 }
 
 .card-hover {
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card-hover:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 12px 28px -14px rgba(15, 118, 110, 0.16);
 }
 
 .qual-option:has(input:checked) {
-    border-color: #6366f1;
-    background-color: #eef2ff;
-    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2);
+    border-color: #0f766e !important;
+    background-color: #eefaf8 !important;
+    box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.18);
+}
+
+/* 手機底部 App 式導覽列 */
+.mobile-bottom-nav {
+    background: rgba(253, 252, 249, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #e6e3da;
+    box-shadow: 0 -6px 24px -10px rgba(17, 24, 39, 0.12);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.m-bottom-tab {
+    color: #64748b;
+    transition: color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
+}
+
+.m-bottom-tab.active-mobile-tab {
+    color: #0f766e;
+    background-color: #eefaf8;
+    font-weight: 700;
+}
+
+.m-bottom-tab:active {
+    transform: scale(0.95);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -62,10 +129,10 @@ body {
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #d2cec4;
     border-radius: 9999px;
 }
 
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: #a8a29e;
 }
