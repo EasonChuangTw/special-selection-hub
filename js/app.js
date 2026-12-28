@@ -19,6 +19,11 @@ const appState = {
     user: null,
     profile: null,
     brochures: [],
+    officialFileBrochures: [],
+    officialBrochuresMeta: null,
+    brochurePage: 1,
+    brochurePageSize: 24,
+    matcherLimit: 30,
     publicLinks: [],
     publicLinksSource: "none",
     publicLinksUpdatedAt: "",
@@ -98,7 +103,10 @@ function canAccessCrossLookup() {
 
 function getActiveBrochures() {
     if (appState.brochures.length > 0) {
-        return { rows: appState.brochures, isDemoFallback: false };
+        return { rows: appState.brochures, isDemoFallback: false, sourceType: "supabase" };
+    }
+    if (appState.officialFileBrochures.length > 0) {
+        return { rows: appState.officialFileBrochures, isDemoFallback: false, sourceType: "official_json" };
     }
     const toggle = document.getElementById("toggle-demo-brochures");
     if (toggle && toggle.checked) {
@@ -119,10 +127,34 @@ function getActiveBrochures() {
                 is_official: false,
                 is_demo: true
             })),
-            isDemoFallback: true
+            isDemoFallback: true,
+            sourceType: "demo"
         };
     }
-    return { rows: [], isDemoFallback: false };
+    return { rows: [], isDemoFallback: false, sourceType: "empty" };
+}
+
+async function loadOfficialBrochuresJson() {
+    try {
+        const res = await fetch("./data/brochures_official.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && Array.isArray(json.rows) && json.rows.length > 0) {
+            appState.officialFileBrochures = json.rows.map((r, idx) => ({
+                id: `jctv-${r.academic_year}-${idx + 1}`,
+                ...r,
+                is_official: true,
+                is_demo: false
+            }));
+            appState.officialBrochuresMeta = {
+                source: json.source || "技專校院聯招會",
+                scrapedAt: json.scrapedAt || "",
+                count: json.rows.length
+            };
+        }
+    } catch (_err) {
+        // 尚無靜態官方簡章 JSON 時略過
+    }
 }
 
 // =====================================================================
@@ -165,13 +197,14 @@ async function initSupabase() {
     try {
         const res = await fetch("/api/config", { cache: "no-store" });
         if (!res.ok) {
-            // 靜態託管環境（如 GitHub Pages）：自動切為免金鑰靜態預覽模式，仍載入公開招生連結與全部免登入升學工具
+            // 靜態託管環境（如 GitHub Pages）：自動切為免金鑰靜態預覽模式，載入官方 2,692 筆簡章與公開連結
             appState.supabaseConfigured = false;
             appState.staticMode = true;
-            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-semibold border border-sky-400/30";
-            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> 靜態展示版（手機預覽）`;
-            await loadPublicLinks();
+            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-100 font-semibold border border-teal-400/30 shrink-0";
+            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teal-300"></span> 官方簡章靜態版`;
+            await Promise.all([loadOfficialBrochuresJson(), loadPublicLinks()]);
             renderBrochures();
+            if (typeof renderInsightsTab === "function") renderInsightsTab();
             updateAuthUI();
             updateCrossAccessControl();
             updateAdminAccessControl();
@@ -183,10 +216,11 @@ async function initSupabase() {
 
         if (!cfg.configured || !window.supabase) {
             appState.supabaseConfigured = false;
-            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30";
+            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-semibold border border-amber-500/30 shrink-0";
             connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 未設定 .env`;
-            await loadPublicLinks();
+            await Promise.all([loadOfficialBrochuresJson(), loadPublicLinks()]);
             renderBrochures();
+            if (typeof renderInsightsTab === "function") renderInsightsTab();
             updateAuthUI();
             updateCrossAccessControl();
             updateAdminAccessControl();
@@ -196,7 +230,7 @@ async function initSupabase() {
         appState.supabaseConfigured = true;
         appState.supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 
-        connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30";
+        connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-400/30 shrink-0";
         connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 已連線 Supabase`;
 
         appState.supabase.auth.onAuthStateChange(async (_event, session) => {
@@ -209,9 +243,12 @@ async function initSupabase() {
 
         await Promise.all([
             loadBrochuresFromDb(),
+            loadOfficialBrochuresJson(),
             loadPublicLinks(),
             syncCurrentUserState()
         ]);
+        renderBrochures();
+        if (typeof renderInsightsTab === "function") renderInsightsTab();
     } catch (err) {
         appState.supabaseConfigured = false;
         connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-semibold border border-rose-500/30";
@@ -311,14 +348,12 @@ function switchTab(tabId) {
         activeNav.classList.remove("text-slate-600", "hover:text-slate-900");
     }
 
-    document.querySelectorAll(".m-nav-tab").forEach(btn => {
-        btn.classList.remove("bg-indigo-600", "text-white");
-        btn.classList.add("bg-slate-100", "text-slate-600");
+    document.querySelectorAll(".m-bottom-tab").forEach(btn => {
+        btn.classList.remove("active-mobile-tab");
     });
     const activeMNav = document.getElementById(`m-nav-${tabId}`);
-    if (activeMNav) {
-        activeMNav.classList.add("bg-indigo-600", "text-white");
-        activeMNav.classList.remove("bg-slate-100", "text-slate-600");
+    if (activeMNav && activeMNav.classList.contains("m-bottom-tab")) {
+        activeMNav.classList.add("active-mobile-tab");
     }
 
     if (tabId === "planner" && typeof renderPlannerTab === "function") {
@@ -335,6 +370,9 @@ function switchTab(tabId) {
         if (isAdmin()) {
             loadAdminQueue();
         }
+    }
+    if (window.scrollY > 120) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 }
 
@@ -597,13 +635,36 @@ function resetBrochureFilters() {
     document.getElementById("filter-channel").value = "all";
     document.getElementById("filter-category").value = "all";
     document.getElementById("filter-sort").value = "year_desc";
+    appState.brochurePage = 1;
     renderBrochures();
+}
+
+function onBrochureFilterChange() {
+    appState.brochurePage = 1;
+    renderBrochures();
+}
+
+function setBrochureYearPill(yearVal) {
+    const sel = document.getElementById("filter-year");
+    if (sel) sel.value = yearVal;
+    appState.brochurePage = 1;
+    renderBrochures();
+}
+
+function goToBrochurePage(pageNum) {
+    appState.brochurePage = Math.max(1, Number(pageNum) || 1);
+    renderBrochures();
+    const listTop = document.getElementById("brochure-list-container");
+    if (listTop) {
+        listTop.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 function enableDemoBrochuresPreview() {
     const toggle = document.getElementById("toggle-demo-brochures");
     if (toggle) {
         toggle.checked = true;
+        appState.brochurePage = 1;
         renderBrochures();
     }
 }
@@ -702,7 +763,7 @@ function syncDynamicFilterOptions(sourceRows) {
 }
 
 function renderBrochures() {
-    const { rows: sourceRows, isDemoFallback } = getActiveBrochures();
+    const { rows: sourceRows, isDemoFallback, sourceType } = getActiveBrochures();
     syncDynamicFilterOptions(sourceRows);
 
     const keyword = document.getElementById("brochure-search").value.trim();
@@ -711,24 +772,41 @@ function renderBrochures() {
     const categoryFilter = document.getElementById("filter-category").value;
     const sortMode = document.getElementById("filter-sort").value;
 
+    document.querySelectorAll(".year-pill").forEach(btn => {
+        const active = btn.dataset.yearPill === yearFilter;
+        btn.className = active
+            ? "year-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shrink-0 shadow-xs transition"
+            : "year-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-[#f1efe9] text-slate-600 hover:bg-[#e6e3da] shrink-0 transition";
+    });
+
+    const demoWrap = document.getElementById("demo-toggle-wrapper");
+    if (demoWrap) {
+        demoWrap.classList.toggle("hidden", sourceType === "supabase" || sourceType === "official_json");
+    }
+
     const modeEl = document.getElementById("stat-data-mode");
     const pillEl = document.getElementById("brochure-source-pill");
     if (isDemoFallback) {
         modeEl.textContent = "模擬樣本";
-        modeEl.className = "text-xs sm:text-sm font-bold text-amber-300 mt-1.5 sm:mt-2 truncate";
-        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-semibold backdrop-blur-sm";
+        modeEl.className = "text-xs sm:text-sm font-bold text-amber-200 mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30 text-xs font-semibold backdrop-blur-sm";
         pillEl.innerHTML = `<i class="ph-fill ph-flask"></i> 目前顯示介面預覽模擬樣本（非官方簡章）`;
+    } else if (sourceType === "official_json") {
+        modeEl.textContent = "JCTV 官方";
+        modeEl.className = "text-xs sm:text-sm font-bold text-emerald-200 mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 text-xs font-semibold backdrop-blur-sm";
+        pillEl.innerHTML = `<i class="ph-fill ph-seal-check text-emerald-300"></i> 已核實官方簡章 · JCTV 113～116 學年度（共 ${sourceRows.length.toLocaleString()} 筆）`;
     } else {
-        modeEl.textContent = appState.supabaseConfigured ? "Supabase" : "未連線";
-        modeEl.className = "text-xs sm:text-sm font-bold text-sky-200 mt-1.5 sm:mt-2 truncate";
-        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-indigo-100 border border-white/15 text-xs font-semibold backdrop-blur-sm";
+        modeEl.textContent = appState.supabaseConfigured ? "Supabase" : "待載入";
+        modeEl.className = "text-xs sm:text-sm font-bold text-emerald-200 mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-teal-50 border border-white/15 text-xs font-semibold backdrop-blur-sm";
         pillEl.innerHTML = `<i class="ph-fill ph-database"></i> 資料庫即時查詢（public.brochures）`;
     }
 
     const filtered = sourceRows.filter(item => {
         const tags = Array.isArray(item.qualification_tags) ? item.qualification_tags : [];
         const matchKeyword = matchesSmartSearch(
-            [item.school_name, item.department_name, item.category, item.channel, ...tags],
+            [item.school_name, item.department_name, item.category, item.channel, item.requirements_detail || "", ...tags],
             keyword
         );
         const matchYear = yearFilter === "all" || String(item.academic_year) === yearFilter;
@@ -745,19 +823,21 @@ function renderBrochures() {
         filtered.sort((a, b) => (b.academic_year || 0) - (a.academic_year || 0));
     }
 
-    document.getElementById("stat-dept-count").textContent = String(filtered.length);
+    document.getElementById("stat-dept-count").textContent = filtered.length.toLocaleString();
     const container = document.getElementById("brochure-list-container");
+    const pager = document.getElementById("brochure-pagination-bar");
 
     if (sourceRows.length === 0) {
+        if (pager) pager.classList.add("hidden");
         container.innerHTML = `
             <div class="bg-white rounded-3xl p-10 border border-slate-200/90 shadow-xs text-center space-y-4">
                 <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                     <i class="ph-duotone ph-database text-3xl"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <h3 class="font-bold text-slate-800 text-base">Supabase 的 public.brochures 目前尚未匯入簡章</h3>
+                    <h3 class="font-bold text-slate-800 text-base">目前尚未載入正式簡章</h3>
                     <p class="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
-                        為確保資訊真實，本平台不會把假資料偽裝成官方簡章。你可以點上方官方連結查閱，或先開啟模擬樣本體驗收藏、並排比較與資格比對功能。
+                        為確保資訊真實，本平台不會把假資料偽裝成官方簡章。你可以點上方官方連結查閱，或先開啟模擬樣本體驗介面。
                     </p>
                 </div>
                 <button onclick="enableDemoBrochuresPreview()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition inline-flex items-center gap-1.5">
@@ -769,79 +849,108 @@ function renderBrochures() {
     }
 
     if (filtered.length === 0) {
+        if (pager) pager.classList.add("hidden");
         container.innerHTML = `
             <div class="bg-white rounded-3xl p-10 border border-slate-200/90 text-center space-y-2">
                 <i class="ph-duotone ph-magnifying-glass text-4xl text-slate-300"></i>
                 <h3 class="font-bold text-slate-700">找不到符合條件的簡章</h3>
-                <p class="text-xs text-slate-500">請嘗試放寬學年度或搜尋關鍵字。</p>
+                <p class="text-xs text-slate-500">請嘗試放寬學年度、學群或搜尋關鍵字。</p>
             </div>
         `;
         return;
     }
 
-    container.innerHTML = filtered.map(item => {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / appState.brochurePageSize));
+    if (appState.brochurePage > totalPages) appState.brochurePage = totalPages;
+    const startIdx = (appState.brochurePage - 1) * appState.brochurePageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + appState.brochurePageSize);
+
+    container.innerHTML = pageRows.map(item => {
         const tags = Array.isArray(item.qualification_tags) ? item.qualification_tags : [];
         const saved = typeof isBookmarked === "function" && isBookmarked(item.id);
         const badgeHtml = item.is_demo
             ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">模擬樣本（非官方）</span>`
             : item.is_official
-                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">已核實官方簡章</span>`
+                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[11px] font-bold">官方簡章</span>`
                 : `<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold">未核實草稿</span>`;
 
         return `
-            <div class="card-hover bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 hover:border-indigo-300 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="space-y-2.5 flex-grow">
-                    <div class="flex flex-wrap items-center gap-2">
+            <div class="card-hover bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-teal-500/50 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+                <div class="space-y-2 flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
                         ${badgeHtml}
-                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">
+                        <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200/70">
                             ${escapeHtml(item.academic_year)} 學年度
                         </span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
-                            ${escapeHtml(item.channel)}
-                        </span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#f3f1eb] text-slate-600 text-xs font-medium">
                             ${escapeHtml(item.category)}
                         </span>
-                        <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md">
-                            名額：${escapeHtml(item.quota)} 名
+                        <span class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/70 px-2.5 py-0.5 rounded-md">
+                            名額 ${escapeHtml(item.quota)} 名
                         </span>
                     </div>
 
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">
-                            ${escapeHtml(item.school_name)} <span class="text-indigo-600 ml-1">${escapeHtml(item.department_name)}</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                            ${escapeHtml(item.school_name)} <span class="text-teal-700">${escapeHtml(item.department_name)}</span>
                         </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                            <span class="font-semibold text-slate-700">甄審標準：</span>${escapeHtml(item.min_standard || "未填寫")}
+                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.channel)}</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            <span class="font-semibold text-slate-700">甄審項目：</span>${escapeHtml(item.min_standard || "詳見官方簡章")}
                         </p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        <span class="text-xs text-slate-400 mr-1">採計資格：</span>
-                        ${tags.map(tag => `
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
-                                ${escapeHtml(tag)}
-                            </span>
-                        `).join("")}
-                    </div>
+                    ${tags.length > 0 ? `
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            ${tags.slice(0, 5).map(tag => `
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f6f5f0] text-slate-700 border border-[#e6e3da]">
+                                    ${escapeHtml(tag)}
+                                </span>
+                            `).join("")}
+                        </div>
+                    ` : ""}
                 </div>
 
-                <div class="flex sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
+                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="px-3.5 py-2.5 lg:py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
                         saved
                             ? "bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100"
                             : "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:text-amber-700"
                     }">
                         <i class="${saved ? "ph-fill text-amber-500" : "ph"} ph-star text-sm"></i>
-                        <span>${saved ? "已加入志願" : "加入志願"}</span>
+                        <span>${saved ? "已收藏志願" : "加入志願"}</span>
                     </button>
                     <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5">
-                        <i class="ph-bold ph-file-text text-base"></i> 檢視詳情
+                        <i class="ph-bold ph-file-text text-base"></i> 檢視簡章
                     </button>
                 </div>
             </div>
         `;
     }).join("");
+
+    if (pager) {
+        if (totalPages > 1) {
+            const endIdx = Math.min(startIdx + appState.brochurePageSize, filtered.length);
+            pager.classList.remove("hidden");
+            pager.innerHTML = `
+                <div class="text-slate-500 font-medium">
+                    顯示第 <strong>${startIdx + 1}–${endIdx}</strong> 筆，共 <strong>${filtered.length.toLocaleString()}</strong> 筆（第 ${appState.brochurePage} / ${totalPages} 頁）
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button ${appState.brochurePage <= 1 ? "disabled" : ""} onclick="goToBrochurePage(${appState.brochurePage - 1})"
+                        class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-slate-700 transition">
+                        上一頁
+                    </button>
+                    <button ${appState.brochurePage >= totalPages ? "disabled" : ""} onclick="goToBrochurePage(${appState.brochurePage + 1})"
+                        class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-white transition">
+                        下一頁
+                    </button>
+                </div>
+            `;
+        } else {
+            pager.classList.add("hidden");
+        }
+    }
 }
 
 function openBrochureModal(idStr) {
@@ -995,16 +1104,19 @@ function runEligibilityMatch() {
         return;
     }
 
+    const visibleScored = scoredDepts.slice(0, appState.matcherLimit);
     resultArea.innerHTML = `
-        <div class="${isDemoFallback ? "bg-amber-50 border-amber-200 text-amber-900" : "bg-emerald-50 border-emerald-200 text-emerald-900"} border rounded-2xl p-4 text-xs flex items-center gap-2">
-            <i class="ph-fill ${isDemoFallback ? "ph-warning text-amber-600" : "ph-check-circle text-emerald-600"} text-base shrink-0"></i>
-            <span>${isDemoFallback
-                ? `以下為<strong>開發模擬樣本</strong>比對結果（共 ${scoredDepts.length} 筆），僅供介面預覽，非官方簡章審查結果。`
-                : `比對完成，共命中資料庫中 ${scoredDepts.length} 個校系。`
-            }</span>
+        <div class="${isDemoFallback ? "bg-amber-50 border-amber-200 text-amber-900" : "bg-emerald-50 border-emerald-200 text-emerald-900"} border rounded-2xl p-4 text-xs flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+                <i class="ph-fill ${isDemoFallback ? "ph-warning text-amber-600" : "ph-check-circle text-emerald-600"} text-base shrink-0"></i>
+                <span>${isDemoFallback
+                    ? `以下為<strong>開發模擬樣本</strong>比對結果（共 ${scoredDepts.length} 筆），僅供介面預覽。`
+                    : `比對完成，共命中 <strong>${scoredDepts.length.toLocaleString()}</strong> 個官方校系（目前顯示前 ${visibleScored.length} 筆最高契合度）。`
+                }</span>
+            </div>
         </div>
         <div class="space-y-3.5">
-            ${scoredDepts.map(dept => {
+            ${visibleScored.map(dept => {
                 const saved = typeof isBookmarked === "function" && isBookmarked(dept.id);
                 return `
                 <div class="card-hover bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-indigo-300 shadow-xs space-y-3.5">
