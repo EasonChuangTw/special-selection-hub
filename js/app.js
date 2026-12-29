@@ -341,19 +341,23 @@ function switchTab(tabId) {
     document.querySelectorAll(".nav-tab").forEach(btn => {
         btn.classList.remove("bg-white", "text-indigo-700", "font-semibold", "shadow-xs");
         btn.classList.add("text-slate-600", "hover:text-slate-900");
+        btn.removeAttribute("aria-current");
     });
     const activeNav = document.getElementById(`nav-${tabId}`);
     if (activeNav) {
         activeNav.classList.add("bg-white", "text-indigo-700", "font-semibold", "shadow-xs");
         activeNav.classList.remove("text-slate-600", "hover:text-slate-900");
+        activeNav.setAttribute("aria-current", "page");
     }
 
     document.querySelectorAll(".m-bottom-tab").forEach(btn => {
         btn.classList.remove("active-mobile-tab");
+        btn.removeAttribute("aria-current");
     });
     const activeMNav = document.getElementById(`m-nav-${tabId}`);
     if (activeMNav && activeMNav.classList.contains("m-bottom-tab")) {
         activeMNav.classList.add("active-mobile-tab");
+        activeMNav.setAttribute("aria-current", "page");
     }
 
     if (tabId === "planner" && typeof renderPlannerTab === "function") {
@@ -569,46 +573,63 @@ function renderPublicLinks() {
         { key: "系統", label: "作業系統" }
     ];
 
+    const existingDetails = container.querySelector("details");
+    const shouldOpen = existingDetails
+        ? existingDetails.open
+        : (window.innerWidth >= 1024 || filterKey !== "all" || Boolean(search));
+
     container.innerHTML = `
-        <div class="space-y-3.5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        <details ${shouldOpen ? "open" : ""}>
+            <summary class="px-4 sm:px-5 py-3.5 cursor-pointer list-none flex items-center justify-between gap-3 hover:bg-[#faf9f5] transition select-none">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center shrink-0">
                         <i class="ph-bold ph-link-simple text-base"></i>
                     </span>
-                    <div>
-                        <div class="text-sm font-bold text-slate-900">最新官方公開招生連結（顯示 ${filtered.length} / ${links.length} 筆）</div>
-                        <div class="text-[11px] text-slate-500">
-                            來源：${escapeHtml(appState.publicLinksSource)}${appState.publicLinksUpdatedAt ? ` · 最後抓取：${escapeHtml(appState.publicLinksUpdatedAt)}` : ""} · 點擊另開官方公告視窗
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+                            <span>最新官方公開招生連結</span>
+                            <span class="px-2 py-0.5 rounded-full bg-[#f1efe9] text-slate-700 text-[11px] font-semibold tabular-nums">${filtered.length} / ${links.length} 筆</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 truncate">
+                            來源：${escapeHtml(appState.publicLinksSource)}${appState.publicLinksUpdatedAt ? ` · 最後抓取：${escapeHtml(appState.publicLinksUpdatedAt)}` : ""}
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    ${filterBtns.map(b => `
-                        <button onclick="setPublicLinksFilter('${b.key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
-                            filterKey === b.key
-                                ? "bg-indigo-600 text-white"
-                                : "bg-slate-100 hover:bg-slate-200 text-slate-600"
-                        }">${b.label}</button>
-                    `).join("")}
-                    <input type="text" value="${escapeHtml(appState.publicLinksSearch)}" oninput="handlePublicLinksSearch(this.value)" placeholder="篩選公告關鍵字..."
-                        class="ml-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-[11px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 w-36">
-                </div>
-            </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 shrink-0">
+                    <span class="hidden sm:inline">展開／收合</span>
+                    <i class="ph-bold ph-caret-down text-sm details-chevron"></i>
+                </span>
+            </summary>
 
-            ${filtered.length === 0
-                ? `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-500">找不到符合篩選條件的官方連結。</div>`
-                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1 thin-scroll">
-                    ${filtered.map(item => `
-                        <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer"
-                           class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50/90 hover:bg-indigo-50/70 border border-slate-200/80 hover:border-indigo-300 text-xs text-slate-700 hover:text-indigo-700 transition">
-                            <span class="truncate font-medium">${escapeHtml(item.title)}</span>
-                            <i class="ph-bold ph-arrow-square-out shrink-0 text-slate-400 group-hover:text-indigo-600"></i>
-                        </a>
-                    `).join("")}
-                </div>`
-            }
-        </div>
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#e6e3da] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${filterBtns.map(b => `
+                            <button onclick="setPublicLinksFilter('${b.key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
+                                filterKey === b.key
+                                    ? "bg-teal-700 text-white"
+                                    : "bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700"
+                            }">${b.label}</button>
+                        `).join("")}
+                    </div>
+                    <input type="text" value="${escapeHtml(appState.publicLinksSearch)}" oninput="handlePublicLinksSearch(this.value)" placeholder="篩選公告關鍵字..."
+                        class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/25 w-full sm:w-44">
+                </div>
+
+                ${filtered.length === 0
+                    ? `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-500">找不到符合篩選條件的官方連結。</div>`
+                    : `<div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1 thin-scroll">
+                        ${filtered.map(item => `
+                            <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer"
+                               class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#faf9f5] hover:bg-[#edf7f5] border border-[#e6e3da] hover:border-[#6ab9ac] text-xs text-slate-700 hover:text-teal-800 transition">
+                                <span class="truncate font-medium">${escapeHtml(item.title)}</span>
+                                <i class="ph-bold ph-arrow-square-out shrink-0 text-slate-400 group-hover:text-teal-700"></i>
+                            </a>
+                        `).join("")}
+                    </div>`
+                }
+            </div>
+        </details>
     `;
 }
 
@@ -869,41 +890,43 @@ function renderBrochures() {
         const tags = Array.isArray(item.qualification_tags) ? item.qualification_tags : [];
         const saved = typeof isBookmarked === "function" && isBookmarked(item.id);
         const badgeHtml = item.is_demo
-            ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">模擬樣本（非官方）</span>`
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">模擬樣本（非官方）</span>`
             : item.is_official
-                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[11px] font-bold">官方簡章</span>`
-                : `<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold">未核實草稿</span>`;
+                ? `<span class="inline-flex items-center gap-1 text-emerald-700 font-semibold"><i class="ph-fill ph-seal-check text-xs"></i>官方</span>`
+                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-semibold">草稿</span>`;
 
         return `
-            <div class="card-hover bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-teal-500/50 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+            <article class="card-hover bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-teal-600/45 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-5">
                 <div class="space-y-2 flex-grow min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${badgeHtml}
-                        <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200/70">
-                            ${escapeHtml(item.academic_year)} 學年度
-                        </span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-[#f3f1eb] text-slate-600 text-xs font-medium">
-                            ${escapeHtml(item.category)}
-                        </span>
-                        <span class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/70 px-2.5 py-0.5 rounded-md">
-                            名額 ${escapeHtml(item.quota)} 名
-                        </span>
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <h3 class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 leading-snug tracking-tight">
+                                ${escapeHtml(item.school_name)} <span class="text-teal-700">${escapeHtml(item.department_name)}</span>
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-1">
+                                <span class="font-semibold text-teal-800 tabular-nums">${escapeHtml(item.academic_year)} 學年度</span>
+                                <span aria-hidden="true" class="text-slate-300">·</span>
+                                <span class="font-medium text-slate-700">${escapeHtml(item.category)}</span>
+                                <span aria-hidden="true" class="text-slate-300">·</span>
+                                <span>${escapeHtml(item.channel)}</span>
+                                <span aria-hidden="true" class="text-slate-300">·</span>
+                                ${badgeHtml}
+                            </div>
+                        </div>
+                        <div class="shrink-0 px-2.5 py-1 rounded-xl bg-[#fef7ec] border border-amber-200/80 text-right">
+                            <div class="text-[10px] text-amber-800/80 leading-none">名額</div>
+                            <div class="text-sm font-extrabold text-amber-900 tabular-nums leading-tight mt-0.5">${escapeHtml(item.quota)} 名</div>
+                        </div>
                     </div>
 
-                    <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                            ${escapeHtml(item.school_name)} <span class="text-teal-700">${escapeHtml(item.department_name)}</span>
-                        </h3>
-                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.channel)}</div>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                            <span class="font-semibold text-slate-700">甄審項目：</span>${escapeHtml(item.min_standard || "詳見官方簡章")}
-                        </p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[70ch]">
+                        <span class="font-semibold text-slate-700">甄審項目：</span>${escapeHtml(item.min_standard || "詳見官方簡章")}
+                    </p>
 
                     ${tags.length > 0 ? `
                         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                             ${tags.slice(0, 5).map(tag => `
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#f6f5f0] text-slate-700 border border-[#e6e3da]">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-[#f6f5f0] text-slate-700 border border-[#e6e3da]">
                                     ${escapeHtml(tag)}
                                 </span>
                             `).join("")}
@@ -911,20 +934,20 @@ function renderBrochures() {
                     ` : ""}
                 </div>
 
-                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="px-3.5 py-2.5 lg:py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
+                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#e6e3da]">
+                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
                         saved
-                            ? "bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100"
-                            : "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:text-amber-700"
+                            ? "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100"
+                            : "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:text-amber-800"
                     }">
                         <i class="${saved ? "ph-fill text-amber-500" : "ph"} ph-star text-sm"></i>
                         <span>${saved ? "已收藏志願" : "加入志願"}</span>
                     </button>
-                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5">
+                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5">
                         <i class="ph-bold ph-file-text text-base"></i> 檢視簡章
                     </button>
                 </div>
-            </div>
+            </article>
         `;
     }).join("");
 
