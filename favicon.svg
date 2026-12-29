@@ -1,23 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#115E59"/>
-      <stop offset="55%" stop-color="#0F766E"/>
-      <stop offset="100%" stop-color="#1D6F8A"/>
-    </linearGradient>
-    <linearGradient id="star" x1="42" y1="10" x2="54" y2="24" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FEF3C7"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#FAF8F3" stroke-opacity="0.24" stroke-width="1.5"/>
-  <!-- 學士帽主體（溫潤米白） -->
-  <path d="M32 18L12 27.5L32 37L52 27.5L32 18Z" fill="#FAF8F3" fill-opacity="0.97"/>
-  <path d="M20 32.5V41.5C20 44.5 25.4 47.5 32 47.5C38.6 47.5 44 44.5 44 41.5V32.5L32 38.2L20 32.5Z" fill="#CCFBF1" fill-opacity="0.82"/>
-  <!-- 流蘇 -->
-  <path d="M48 29.5V40" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="48" cy="42.2" r="2.6" fill="#FBBF24"/>
-  <!-- 暖金星芒 -->
-  <path d="M49 10L50.8 14.2L55 16L50.8 17.8L49 22L47.2 17.8L43 16L47.2 14.2L49 10Z" fill="url(#star)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1E3A5F"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#F7F7F5" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- 極簡書卷與學士帽幾何輪廓 -->
+  <path d="M32 19L13 28L32 37L51 28L32 19Z" fill="#F7F7F5"/>
+  <path d="M21 33V41.5C21 44.2 26 46.8 32 46.8C38 46.8 43 44.2 43 41.5V33L32 38.4L21 33Z" fill="#D3E0EC"/>
+  <path d="M47.5 30V41" stroke="#D3E0EC" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="47.5" cy="42.5" r="2.2" fill="#F7F7F5"/>
 </svg>
