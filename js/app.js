@@ -200,8 +200,8 @@ async function initSupabase() {
             // 靜態託管環境（如 GitHub Pages）：自動切為免金鑰靜態預覽模式，載入官方 2,692 筆簡章與公開連結
             appState.supabaseConfigured = false;
             appState.staticMode = true;
-            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-100 font-semibold border border-teal-400/30 shrink-0";
-            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-teal-300"></span> 官方簡章靜態版`;
+            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-[#1e3a5f] font-medium border border-[#d3e0ec] shrink-0";
+            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#2f6f4e]"></span> 官方簡章靜態版`;
             await Promise.all([loadOfficialBrochuresJson(), loadPublicLinks()]);
             renderBrochures();
             if (typeof renderInsightsTab === "function") renderInsightsTab();
@@ -216,8 +216,8 @@ async function initSupabase() {
 
         if (!cfg.configured || !window.supabase) {
             appState.supabaseConfigured = false;
-            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-semibold border border-amber-500/30 shrink-0";
-            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 未設定 .env`;
+            connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#faf5eb] text-[#8a5a18] font-medium border border-[#e7d7b8] shrink-0";
+            connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#8a5a18]"></span> 未設定 .env`;
             await Promise.all([loadOfficialBrochuresJson(), loadPublicLinks()]);
             renderBrochures();
             if (typeof renderInsightsTab === "function") renderInsightsTab();
@@ -230,8 +230,8 @@ async function initSupabase() {
         appState.supabaseConfigured = true;
         appState.supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 
-        connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-400/30 shrink-0";
-        connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 已連線 Supabase`;
+        connBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#eef6f1] text-[#2f6f4e] font-medium border border-[#cfe5d8] shrink-0";
+        connBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#2f6f4e]"></span> 已連線 Supabase`;
 
         appState.supabase.auth.onAuthStateChange(async (_event, session) => {
             appState.user = session ? session.user : null;
@@ -392,7 +392,7 @@ function updateAuthUI() {
     if (!appState.user || !appState.profile) {
         statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200";
         statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>訪客模式</span>`;
-        actionBtn.innerHTML = `<i class="ph-bold ph-user-circle text-base"></i><span>登入 / 註冊</span>`;
+        actionBtn.innerHTML = `<i class="ph ph-user-circle text-base"></i><span class="sm:hidden">登入</span><span class="hidden sm:inline">登入 / 註冊</span>`;
         topSummary.textContent = "尚未登入（支援 Google 或任意 Email 登入）";
         topLogoutBtn.classList.add("hidden");
         loggedOutView.classList.remove("hidden");
@@ -580,50 +580,50 @@ function renderPublicLinks() {
 
     container.innerHTML = `
         <details ${shouldOpen ? "open" : ""}>
-            <summary class="px-4 sm:px-5 py-3.5 cursor-pointer list-none flex items-center justify-between gap-3 hover:bg-[#faf9f5] transition select-none">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center shrink-0">
-                        <i class="ph-bold ph-link-simple text-base"></i>
+            <summary class="px-5 py-3.5 cursor-pointer list-none flex items-center justify-between gap-3 hover:bg-[#f7f7f5] transition select-none">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-[#f2f2ee] text-[#1e3a5f] border border-[#e5e5e0] flex items-center justify-center shrink-0">
+                        <i class="ph ph-link-simple text-base"></i>
                     </span>
                     <div class="min-w-0">
-                        <div class="text-sm font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+                        <div class="text-sm font-semibold text-[#1a1d1f] flex items-center gap-2 flex-wrap">
                             <span>最新官方公開招生連結</span>
-                            <span class="px-2 py-0.5 rounded-full bg-[#f1efe9] text-slate-700 text-[11px] font-semibold tabular-nums">${filtered.length} / ${links.length} 筆</span>
+                            <span class="px-2 py-0.5 rounded bg-[#f2f2ee] text-[#4a5056] text-[11px] font-medium tabular-nums">${filtered.length} / ${links.length} 筆</span>
                         </div>
-                        <div class="text-[11px] text-slate-500 truncate">
+                        <div class="text-[11px] text-[#646b72] truncate">
                             來源：${escapeHtml(appState.publicLinksSource)}${appState.publicLinksUpdatedAt ? ` · 最後抓取：${escapeHtml(appState.publicLinksUpdatedAt)}` : ""}
                         </div>
                     </div>
                 </div>
-                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 shrink-0">
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-[#1e3a5f] shrink-0">
                     <span class="hidden sm:inline">展開／收合</span>
-                    <i class="ph-bold ph-caret-down text-sm details-chevron"></i>
+                    <i class="ph ph-caret-down text-sm details-chevron"></i>
                 </span>
             </summary>
 
-            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#e6e3da] space-y-3">
+            <div class="px-5 pb-5 pt-3.5 border-t border-[#e5e5e0] space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
                         ${filterBtns.map(b => `
-                            <button onclick="setPublicLinksFilter('${b.key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
+                            <button onclick="setPublicLinksFilter('${b.key}')" class="px-2.5 py-1 rounded-md text-xs font-medium transition ${
                                 filterKey === b.key
-                                    ? "bg-teal-700 text-white"
-                                    : "bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700"
+                                    ? "bg-[#1e3a5f] text-white"
+                                    : "bg-[#f2f2ee] hover:bg-[#e5e5e0] text-[#4a5056]"
                             }">${b.label}</button>
                         `).join("")}
                     </div>
                     <input type="text" value="${escapeHtml(appState.publicLinksSearch)}" oninput="handlePublicLinksSearch(this.value)" placeholder="篩選公告關鍵字..."
-                        class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/25 w-full sm:w-44">
+                        class="px-3 py-1.5 rounded-lg border border-[#d4d4ce] bg-[#f7f7f5] text-xs text-[#1a1d1f] focus:bg-white focus:outline-none focus:border-[#1e3a5f] w-full sm:w-44">
                 </div>
 
                 ${filtered.length === 0
-                    ? `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-500">找不到符合篩選條件的官方連結。</div>`
+                    ? `<div class="p-4 rounded-lg bg-[#f7f7f5] text-center text-xs text-[#646b72]">找不到符合篩選條件的官方連結。</div>`
                     : `<div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1 thin-scroll">
                         ${filtered.map(item => `
                             <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer"
-                               class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#faf9f5] hover:bg-[#edf7f5] border border-[#e6e3da] hover:border-[#6ab9ac] text-xs text-slate-700 hover:text-teal-800 transition">
+                               class="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#f7f7f5] hover:bg-[#eff4f8] border border-[#e5e5e0] hover:border-[#b9c8d8] text-xs text-[#1a1d1f] hover:text-[#1e3a5f] transition">
                                 <span class="truncate font-medium">${escapeHtml(item.title)}</span>
-                                <i class="ph-bold ph-arrow-square-out shrink-0 text-slate-400 group-hover:text-teal-700"></i>
+                                <i class="ph ph-arrow-square-out shrink-0 text-[#646b72] group-hover:text-[#1e3a5f]"></i>
                             </a>
                         `).join("")}
                     </div>`
@@ -796,8 +796,8 @@ function renderBrochures() {
     document.querySelectorAll(".year-pill").forEach(btn => {
         const active = btn.dataset.yearPill === yearFilter;
         btn.className = active
-            ? "year-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shrink-0 shadow-xs transition"
-            : "year-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-[#f1efe9] text-slate-600 hover:bg-[#e6e3da] shrink-0 transition";
+            ? "year-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1e3a5f] text-white shrink-0 transition"
+            : "year-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#f2f2ee] text-[#4a5056] hover:bg-[#e5e5e0] shrink-0 transition";
     });
 
     const demoWrap = document.getElementById("demo-toggle-wrapper");
@@ -809,19 +809,19 @@ function renderBrochures() {
     const pillEl = document.getElementById("brochure-source-pill");
     if (isDemoFallback) {
         modeEl.textContent = "模擬樣本";
-        modeEl.className = "text-xs sm:text-sm font-bold text-amber-200 mt-1.5 sm:mt-2 truncate";
-        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-100 border border-amber-300/30 text-xs font-semibold backdrop-blur-sm";
-        pillEl.innerHTML = `<i class="ph-fill ph-flask"></i> 目前顯示介面預覽模擬樣本（非官方簡章）`;
+        modeEl.className = "text-xs sm:text-sm font-semibold text-[#8a5a18] mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#faf5eb] text-[#8a5a18] border border-[#e7d7b8] text-xs font-medium";
+        pillEl.innerHTML = `<i class="ph ph-flask"></i> 目前顯示介面預覽模擬樣本（非官方簡章）`;
     } else if (sourceType === "official_json") {
         modeEl.textContent = "JCTV 官方";
-        modeEl.className = "text-xs sm:text-sm font-bold text-emerald-200 mt-1.5 sm:mt-2 truncate";
-        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 text-xs font-semibold backdrop-blur-sm";
-        pillEl.innerHTML = `<i class="ph-fill ph-seal-check text-emerald-300"></i> 已核實官方簡章 · JCTV 113～116 學年度（共 ${sourceRows.length.toLocaleString()} 筆）`;
+        modeEl.className = "text-xs sm:text-sm font-semibold text-[#2f6f4e] mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#eef6f1] text-[#2f6f4e] border border-[#cfe5d8] text-xs font-medium";
+        pillEl.innerHTML = `<i class="ph ph-seal-check"></i> 已核實官方簡章 · JCTV 113～116 學年度（共 ${sourceRows.length.toLocaleString()} 筆）`;
     } else {
         modeEl.textContent = appState.supabaseConfigured ? "Supabase" : "待載入";
-        modeEl.className = "text-xs sm:text-sm font-bold text-emerald-200 mt-1.5 sm:mt-2 truncate";
-        pillEl.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 text-teal-50 border border-white/15 text-xs font-semibold backdrop-blur-sm";
-        pillEl.innerHTML = `<i class="ph-fill ph-database"></i> 資料庫即時查詢（public.brochures）`;
+        modeEl.className = "text-xs sm:text-sm font-semibold text-[#2f6f4e] mt-1.5 sm:mt-2 truncate";
+        pillEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#eff4f8] text-[#1e3a5f] border border-[#d3e0ec] text-xs font-medium";
+        pillEl.innerHTML = `<i class="ph ph-database"></i> 資料庫即時查詢（public.brochures）`;
     }
 
     const filtered = sourceRows.filter(item => {
@@ -890,43 +890,43 @@ function renderBrochures() {
         const tags = Array.isArray(item.qualification_tags) ? item.qualification_tags : [];
         const saved = typeof isBookmarked === "function" && isBookmarked(item.id);
         const badgeHtml = item.is_demo
-            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-semibold">模擬樣本（非官方）</span>`
+            ? `<span class="text-[#8a5a18] font-medium">模擬樣本（非官方）</span>`
             : item.is_official
-                ? `<span class="inline-flex items-center gap-1 text-emerald-700 font-semibold"><i class="ph-fill ph-seal-check text-xs"></i>官方</span>`
-                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[11px] font-semibold">草稿</span>`;
+                ? `<span class="inline-flex items-center gap-1 text-[#2f6f4e] font-medium"><i class="ph ph-seal-check text-xs"></i>官方簡章</span>`
+                : `<span class="text-[#646b72] font-medium">草稿</span>`;
 
         return `
-            <article class="card-hover bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-teal-600/45 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-5">
-                <div class="space-y-2 flex-grow min-w-0">
+            <article class="card-hover bg-white rounded-xl p-5 sm:p-6 border border-[#e5e5e0] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
+                <div class="space-y-2.5 flex-grow min-w-0">
                     <div class="flex items-start justify-between gap-3">
-                        <div class="min-w-0">
-                            <h3 class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 leading-snug tracking-tight">
-                                ${escapeHtml(item.school_name)} <span class="text-teal-700">${escapeHtml(item.department_name)}</span>
-                            </h3>
-                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-1">
-                                <span class="font-semibold text-teal-800 tabular-nums">${escapeHtml(item.academic_year)} 學年度</span>
-                                <span aria-hidden="true" class="text-slate-300">·</span>
-                                <span class="font-medium text-slate-700">${escapeHtml(item.category)}</span>
-                                <span aria-hidden="true" class="text-slate-300">·</span>
-                                <span>${escapeHtml(item.channel)}</span>
-                                <span aria-hidden="true" class="text-slate-300">·</span>
-                                ${badgeHtml}
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#646b72]">
+                                <span class="font-semibold text-[#1e3a5f] tabular-nums whitespace-nowrap">${escapeHtml(item.academic_year)} 學年度</span>
+                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
+                                <span class="text-[#4a5056] whitespace-nowrap">${escapeHtml(item.category)}</span>
+                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
+                                <span class="whitespace-nowrap">${escapeHtml(item.channel)}</span>
+                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
+                                <span class="whitespace-nowrap">${badgeHtml}</span>
                             </div>
+                            <h3 class="text-[17px] sm:text-lg font-bold text-[#1a1d1f] leading-snug tracking-tight">
+                                ${escapeHtml(item.school_name)} <span class="text-[#1e3a5f]">${escapeHtml(item.department_name)}</span>
+                            </h3>
                         </div>
-                        <div class="shrink-0 px-2.5 py-1 rounded-xl bg-[#fef7ec] border border-amber-200/80 text-right">
-                            <div class="text-[10px] text-amber-800/80 leading-none">名額</div>
-                            <div class="text-sm font-extrabold text-amber-900 tabular-nums leading-tight mt-0.5">${escapeHtml(item.quota)} 名</div>
+                        <div class="shrink-0 px-3 py-1.5 rounded-lg bg-[#eff4f8] border border-[#d3e0ec] text-right whitespace-nowrap">
+                            <div class="text-[10px] text-[#646b72] leading-none">名額</div>
+                            <div class="text-sm font-bold text-[#1e3a5f] tabular-nums leading-tight mt-0.5">${escapeHtml(item.quota)} 名</div>
                         </div>
                     </div>
 
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[70ch]">
-                        <span class="font-semibold text-slate-700">甄審項目：</span>${escapeHtml(item.min_standard || "詳見官方簡章")}
+                    <p class="text-xs sm:text-sm text-[#4a5056] leading-relaxed max-w-[68ch]">
+                        <span class="font-medium text-[#1a1d1f]">甄審項目：</span>${escapeHtml(item.min_standard || "詳見官方簡章")}
                     </p>
 
                     ${tags.length > 0 ? `
                         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                             ${tags.slice(0, 5).map(tag => `
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-[#f6f5f0] text-slate-700 border border-[#e6e3da]">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-normal bg-[#f7f7f5] text-[#4a5056] border border-[#e5e5e0]">
                                     ${escapeHtml(tag)}
                                 </span>
                             `).join("")}
@@ -934,17 +934,17 @@ function renderBrochures() {
                     ` : ""}
                 </div>
 
-                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#e6e3da]">
-                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
+                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3.5 lg:pt-0 border-[#e5e5e0]">
+                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium border transition flex items-center justify-center gap-1.5 whitespace-nowrap ${
                         saved
-                            ? "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100"
-                            : "bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:text-amber-800"
+                            ? "bg-[#eff4f8] border-[#1e3a5f] text-[#1e3a5f]"
+                            : "bg-white border-[#d4d4ce] text-[#4a5056] hover:border-[#1e3a5f] hover:text-[#1e3a5f]"
                     }">
-                        <i class="${saved ? "ph-fill text-amber-500" : "ph"} ph-star text-sm"></i>
+                        <i class="${saved ? "ph-fill" : "ph"} ph-bookmark-simple text-sm"></i>
                         <span>${saved ? "已收藏志願" : "加入志願"}</span>
                     </button>
-                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs transition flex items-center justify-center gap-1.5">
-                        <i class="ph-bold ph-file-text text-base"></i> 檢視簡章
+                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-4 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#162c46] text-white text-xs font-medium transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i class="ph ph-file-text text-base"></i> 檢視簡章
                     </button>
                 </div>
             </article>
@@ -1161,8 +1161,8 @@ function runEligibilityMatch() {
                         </div>
                     </div>
 
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full" style="width: ${dept.matchScore}%"></div>
+                    <div class="w-full h-1.5 bg-[#e5e5e0] rounded-full overflow-hidden">
+                        <div class="h-full bg-[#1e3a5f] rounded-full" style="width: ${dept.matchScore}%"></div>
                     </div>
 
                     <div class="space-y-2 text-xs">
