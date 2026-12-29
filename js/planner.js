@@ -453,10 +453,9 @@ function renderScheduleSection() {
                     <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold border shrink-0 whitespace-nowrap ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
                     <div class="min-w-0">
                         <div class="text-xs sm:text-sm font-semibold text-[#1a1d1f] leading-snug">${escapeHtml(nextEvent.title)}</div>
-                        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[#646b72] tabular-nums mt-0.5">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[#646b72] tabular-nums mt-0.5">
                             <span class="whitespace-nowrap">${escapeHtml(nextEvent.date)}${nextEvent.endDate ? ` ～ ${escapeHtml(nextEvent.endDate)}` : ""}</span>
-                            <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
-                            <span class="whitespace-nowrap">${escapeHtml(nextEvent.source)}</span>
+                            <span class="whitespace-nowrap text-[#4a5056]">${escapeHtml(nextEvent.source)}</span>
                         </div>
                     </div>
                 </div>
