@@ -1,67 +1,131 @@
-/* 特殊選才資訊與交叉查榜平台 — 舒緩青嵐 × 溫潤紙感配色系統 */
+/* 特殊選才資訊與交叉查榜平台 — 溫潤紙感 × 松青嵐 Design Token 系統（Operate Mode） */
 :root {
     --surface-bg: #f6f5f0;
     --surface-card: #ffffff;
     --surface-soft: #faf9f5;
-    --border-hairline: #e7e4dc;
-    --ink-primary: #1f2933;
-    --ink-secondary: #52606d;
+    --surface-inset: #f1efe9;
+    --border-hairline: #e6e3da;
+    --border-strong: #d5d0c4;
+    --ink-primary: #1c262b;
+    --ink-secondary: #4b5862;
+    --ink-muted: #6b7782;
     --brand-primary: #0f766e;
     --brand-primary-hover: #115e59;
-    --brand-soft: #eefaf8;
-    --brand-border: #b8e3dc;
+    --brand-deep: #134e4a;
+    --brand-soft: #edf7f5;
+    --brand-border: #b8e0d8;
+    --accent-warm: #b45309;
+    --accent-warm-soft: #fef7ec;
+    --shadow-card: 0 1px 2px rgba(24, 34, 38, 0.04), 0 4px 12px -4px rgba(24, 34, 38, 0.045);
+    --shadow-card-hover: 0 2px 4px rgba(24, 34, 38, 0.05), 0 12px 24px -10px rgba(15, 118, 110, 0.14);
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
 }
 
 body {
     background-color: var(--surface-bg);
     background-image:
-        radial-gradient(circle at 8% 0%, rgba(15, 118, 110, 0.055), transparent 38%),
-        radial-gradient(circle at 92% 6%, rgba(217, 119, 6, 0.045), transparent 34%);
+        radial-gradient(circle at 6% 0%, rgba(15, 118, 110, 0.045), transparent 36%),
+        radial-gradient(circle at 94% 4%, rgba(180, 83, 9, 0.032), transparent 32%);
     color: var(--ink-primary);
-    line-height: 1.65;
+    line-height: 1.6;
+    caret-color: var(--brand-primary);
     -webkit-tap-highlight-color: transparent;
 }
 
-/* 讓既有 indigo 元件柔順統一為護眼深青嵐色系，避免高飽和藍紫刺眼 */
-.bg-indigo-600 { background-color: #0f766e !important; }
-.hover\:bg-indigo-700:hover { background-color: #115e59 !important; }
-.text-indigo-600 { color: #0f766e !important; }
-.text-indigo-700 { color: #115e59 !important; }
-.hover\:text-indigo-600:hover { color: #0f766e !important; }
-.hover\:text-indigo-800:hover { color: #134e4a !important; }
-.bg-indigo-50 { background-color: #eefaf8 !important; }
-.bg-indigo-100 { background-color: #d6f3ee !important; }
-.border-indigo-100 { border-color: #d6f3ee !important; }
-.border-indigo-200 { border-color: #b8e3dc !important; }
-.hover\:border-indigo-300:hover { border-color: #5eb5a6 !important; }
-.ring-indigo-100 { --tw-ring-color: #d6f3ee !important; }
+/* 瀏覽器原生表面細節主題化：選取反白、鍵盤焦點、底線間距與等寬數字 */
+::selection {
+    background-color: #cdece6;
+    color: #11433f;
+}
 
-/* 柔化卡片邊框與微陰影，久看不疲勞 */
+:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+.tabular-nums,
+#stat-dept-count,
+#stat-links-count,
+#planner-bookmark-count,
+#cross-stat-people,
+#cross-stat-accepted,
+#cross-stat-waitlist,
+#cross-stat-multi,
+#admin-stat-total,
+#admin-stat-pending,
+#admin-stat-approved,
+#admin-stat-rejected {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 統一既有 indigo 工具類至護眼松青嵐色系，確保全站色彩語意一致 */
+.bg-indigo-600 { background-color: var(--brand-primary) !important; }
+.hover\:bg-indigo-700:hover { background-color: var(--brand-primary-hover) !important; }
+.text-indigo-600 { color: var(--brand-primary) !important; }
+.text-indigo-700 { color: var(--brand-primary-hover) !important; }
+.hover\:text-indigo-600:hover { color: var(--brand-primary) !important; }
+.hover\:text-indigo-800:hover { color: var(--brand-deep) !important; }
+.bg-indigo-50 { background-color: var(--brand-soft) !important; }
+.bg-indigo-100 { background-color: #d6f1ec !important; }
+.border-indigo-100 { border-color: #d6f1ec !important; }
+.border-indigo-200 { border-color: var(--brand-border) !important; }
+.hover\:border-indigo-300:hover { border-color: #6ab9ac !important; }
+.ring-indigo-100 { --tw-ring-color: #d6f1ec !important; }
+
+/* 溫潤紙感卡片表面與細線層級 */
 .border-slate-200,
 .border-slate-200\/90,
 .border-slate-200\/80 {
-    border-color: #e6e3da !important;
+    border-color: var(--border-hairline) !important;
 }
 
 .bg-slate-50,
 .bg-slate-50\/70,
 .bg-slate-50\/80,
 .bg-slate-50\/90 {
-    background-color: #faf9f5 !important;
+    background-color: var(--surface-soft) !important;
 }
 
 .shadow-xs {
-    box-shadow: 0 2px 10px -2px rgba(28, 37, 44, 0.045), 0 1px 3px rgba(28, 37, 44, 0.03);
+    box-shadow: var(--shadow-card);
+}
+
+/* 沉靜松青 Hero 表面（以細緻建築微格線取代浮誇光暈） */
+.hero-surface {
+    background-color: #134e4a;
+    background-image:
+        linear-gradient(135deg, rgba(19, 78, 74, 0.98) 0%, rgba(17, 94, 89, 0.95) 54%, rgba(25, 58, 74, 0.98) 100%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.hero-surface-matcher {
+    background-color: #115e59;
+    background-image:
+        linear-gradient(128deg, rgba(15, 118, 110, 0.96) 0%, rgba(17, 94, 89, 0.96) 58%, rgba(21, 94, 117, 0.96) 100%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
 }
 
 .fade-in {
-    animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: fadeIn 0.2s var(--ease-out-expo);
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(4px);
     }
     to {
         opacity: 1;
@@ -70,43 +134,69 @@ body {
 }
 
 .card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.18s var(--ease-out-expo), box-shadow 0.18s var(--ease-out-expo), border-color 0.18s ease;
 }
 
 .card-hover:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px -14px rgba(15, 118, 110, 0.16);
+    box-shadow: var(--shadow-card-hover);
 }
 
 .qual-option:has(input:checked) {
-    border-color: #0f766e !important;
-    background-color: #eefaf8 !important;
-    box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.18);
+    border-color: var(--brand-primary) !important;
+    background-color: var(--brand-soft) !important;
+    box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.2);
 }
 
-/* 手機底部 App 式導覽列 */
+/* 可折疊區塊原生箭頭清理與平滑旋轉 */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] .details-chevron {
+    transform: rotate(180deg);
+}
+
+.details-chevron {
+    transition: transform 0.18s var(--ease-out-expo);
+}
+
+/* 手機底部 App 式導覽列（清楚選中指示條 + 安全區域） */
 .mobile-bottom-nav {
-    background: rgba(253, 252, 249, 0.94);
+    background: rgba(253, 252, 249, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid #e6e3da;
-    box-shadow: 0 -6px 24px -10px rgba(17, 24, 39, 0.12);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--border-hairline);
+    box-shadow: 0 -4px 18px -8px rgba(24, 34, 38, 0.12);
+    padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
 }
 
 .m-bottom-tab {
-    color: #64748b;
-    transition: color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
+    position: relative;
+    color: var(--ink-muted);
+    min-height: 46px;
+    transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s var(--ease-out-expo);
 }
 
 .m-bottom-tab.active-mobile-tab {
-    color: #0f766e;
-    background-color: #eefaf8;
+    color: var(--brand-primary);
+    background-color: var(--brand-soft);
     font-weight: 700;
 }
 
+.m-bottom-tab.active-mobile-tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 24%;
+    right: 24%;
+    height: 2.5px;
+    border-radius: 9999px;
+    background-color: var(--brand-primary);
+}
+
 .m-bottom-tab:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -135,4 +225,17 @@ body {
 
 .thin-scroll::-webkit-scrollbar-thumb:hover {
     background: #a8a29e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
