@@ -390,8 +390,8 @@ function updateAuthUI() {
     const modalTitle = document.getElementById("auth-modal-title");
 
     if (!appState.user || !appState.profile) {
-        statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>訪客模式</span>`;
+        statusBadge.className = "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#f2f2ee] text-[#4a5056] border border-[#e5e5e0] whitespace-nowrap";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#646b72]"></span><span>訪客模式</span>`;
         actionBtn.innerHTML = `<i class="ph ph-user-circle text-base"></i><span class="sm:hidden">登入</span><span class="hidden sm:inline">登入 / 註冊</span>`;
         topSummary.textContent = "尚未登入（支援 Google 或任意 Email 登入）";
         topLogoutBtn.classList.add("hidden");
@@ -411,24 +411,24 @@ function updateAuthUI() {
     modalTitle.textContent = "我的帳號與學生證驗證";
 
     if (p.role === "admin") {
-        statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-600"></span><span>${displayName} · Admin</span>`;
-        actionBtn.innerHTML = `<i class="ph-bold ph-shield-check text-base"></i><span>管理員帳號</span>`;
+        statusBadge.className = "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#eff4f8] text-[#1e3a5f] border border-[#d3e0ec] whitespace-nowrap";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#1e3a5f]"></span><span>${displayName} · Admin</span>`;
+        actionBtn.innerHTML = `<i class="ph ph-shield-check text-base"></i><span class="sm:hidden">後台</span><span class="hidden sm:inline">管理員帳號</span>`;
         topSummary.textContent = `已登入：${p.email}（role: admin）`;
     } else if (p.verification_status === "approved") {
-        statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${displayName} · 已認證</span>`;
-        actionBtn.innerHTML = `<i class="ph-bold ph-seal-check text-base"></i><span>已認證帳號</span>`;
+        statusBadge.className = "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#eef6f1] text-[#2f6f4e] border border-[#cfe5d8] whitespace-nowrap";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#2f6f4e]"></span><span>${displayName} · 已認證</span>`;
+        actionBtn.innerHTML = `<i class="ph ph-seal-check text-base"></i><span class="sm:hidden">帳號</span><span class="hidden sm:inline">已認證帳號</span>`;
         topSummary.textContent = `已登入：${p.email}（status: approved，已解鎖交叉查榜）`;
     } else if (p.verification_status === "rejected") {
-        statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${displayName} · 需補件</span>`;
-        actionBtn.innerHTML = `<i class="ph-bold ph-warning-circle text-base"></i><span>學生證補件</span>`;
+        statusBadge.className = "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fbf1f0] text-[#a64438] border border-[#e8cbc8] whitespace-nowrap";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#a64438]"></span><span>${displayName} · 需補件</span>`;
+        actionBtn.innerHTML = `<i class="ph ph-warning-circle text-base"></i><span class="sm:hidden">補件</span><span class="hidden sm:inline">學生證補件</span>`;
         topSummary.textContent = `已登入：${p.email}（status: rejected，查榜已鎖定）`;
     } else {
-        statusBadge.className = "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200";
-        statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>${displayName} · 一般會員</span>`;
-        actionBtn.innerHTML = `<i class="ph-bold ph-identification-card text-base"></i><span>帳號 / 學生驗證</span>`;
+        statusBadge.className = "hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#faf5eb] text-[#8a5a18] border border-[#e7d7b8] whitespace-nowrap";
+        statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#8a5a18]"></span><span>${displayName} · 一般會員</span>`;
+        actionBtn.innerHTML = `<i class="ph ph-identification-card text-base"></i><span class="sm:hidden">帳號</span><span class="hidden sm:inline">帳號 / 學生驗證</span>`;
         topSummary.textContent = `已登入：${p.email}（status: pending，一般功能已開放）`;
     }
 
@@ -900,14 +900,11 @@ function renderBrochures() {
                 <div class="space-y-2.5 flex-grow min-w-0">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 space-y-1">
-                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#646b72]">
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646b72]">
                                 <span class="font-semibold text-[#1e3a5f] tabular-nums whitespace-nowrap">${escapeHtml(item.academic_year)} 學年度</span>
-                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
                                 <span class="text-[#4a5056] whitespace-nowrap">${escapeHtml(item.category)}</span>
-                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
-                                <span class="whitespace-nowrap">${escapeHtml(item.channel)}</span>
-                                <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
                                 <span class="whitespace-nowrap">${badgeHtml}</span>
+                                <span class="text-[#646b72] leading-snug">${escapeHtml(item.channel)}</span>
                             </div>
                             <h3 class="text-[17px] sm:text-lg font-bold text-[#1a1d1f] leading-snug tracking-tight">
                                 ${escapeHtml(item.school_name)} <span class="text-[#1e3a5f]">${escapeHtml(item.department_name)}</span>
