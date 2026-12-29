@@ -449,22 +449,22 @@ function renderScheduleSection() {
             const cd = getCountdownInfo(nextEvent.date, nextEvent.endDate);
             homeBanner.classList.remove("hidden");
             homeBanner.innerHTML = `
-                <div class="flex items-center gap-3 min-w-0">
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 whitespace-nowrap ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
+                <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold border shrink-0 whitespace-nowrap ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
                     <div class="min-w-0">
-                        <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(nextEvent.title)}</div>
-                        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-600 tabular-nums mt-0.5">
+                        <div class="text-xs sm:text-sm font-semibold text-[#1a1d1f] leading-snug">${escapeHtml(nextEvent.title)}</div>
+                        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[#646b72] tabular-nums mt-0.5">
                             <span class="whitespace-nowrap">${escapeHtml(nextEvent.date)}${nextEvent.endDate ? ` ～ ${escapeHtml(nextEvent.endDate)}` : ""}</span>
-                            <span aria-hidden="true" class="text-slate-300">·</span>
+                            <span aria-hidden="true" class="text-[#d4d4ce]">·</span>
                             <span class="whitespace-nowrap">${escapeHtml(nextEvent.source)}</span>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition whitespace-nowrap">
+                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
+                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#eff4f8] hover:bg-[#e3ecf4] text-[#1e3a5f] border border-[#d3e0ec] text-xs font-medium transition whitespace-nowrap text-center">
                         加入行事曆 (.ics)
                     </button>
-                    <button onclick="switchTab('planner')" class="px-3 py-1.5 rounded-xl bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700 text-xs font-semibold transition whitespace-nowrap">
+                    <button onclick="switchTab('planner')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#f2f2ee] hover:bg-[#e5e5e0] text-[#4a5056] text-xs font-medium transition whitespace-nowrap text-center">
                         管理全部日程
                     </button>
                 </div>
