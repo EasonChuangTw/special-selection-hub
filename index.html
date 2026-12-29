@@ -102,7 +102,7 @@
                         <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                         <span>訪客模式</span>
                     </div>
-                    <button onclick="openAuthModal()" id="auth-action-btn" class="px-3 sm:px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                    <button onclick="openAuthModal()" id="auth-action-btn" class="px-3 sm:px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
                         <i class="ph-bold ph-user-circle text-base"></i>
                         <span>登入 / 註冊</span>
                     </button>
@@ -187,7 +187,7 @@
             </div>
 
             <!-- 重要日程倒數精簡提示條 -->
-            <div id="home-schedule-banner" class="hidden bg-white rounded-2xl px-4 sm:px-5 py-3.5 border border-indigo-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+            <div id="home-schedule-banner" class="hidden bg-white rounded-2xl px-4 sm:px-5 py-3.5 border border-teal-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
 
             <!-- 公開招生連結區（桌面展開、手機精簡可折疊，讓搜尋列第一屏立即可見） -->
             <div id="scraped-links-container" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs text-xs text-slate-500 overflow-hidden">
@@ -294,9 +294,9 @@
                 <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-6">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
                         <h3 class="font-bold text-slate-900 flex items-center gap-2">
-                            <i class="ph-fill ph-check-square-offset text-indigo-600 text-lg"></i> 勾選資格與經歷
+                            <i class="ph-fill ph-check-square-offset text-teal-700 text-lg"></i> 勾選資格與經歷
                         </h3>
-                        <button onclick="resetMatcher()" class="text-xs text-slate-500 hover:text-indigo-600 font-medium">
+                        <button onclick="resetMatcher()" class="text-xs text-slate-500 hover:text-teal-700 font-medium">
                             清除全部
                         </button>
                     </div>
@@ -306,43 +306,43 @@
                             <i class="ph-fill ph-trophy text-amber-500"></i> 競賽表現
                         </h4>
                         <div class="space-y-2">
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="全國技藝競賽前3名" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="全國技藝競賽前3名" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">全國高級中等學校技藝競賽 前 3 名</div>
                                     <div class="text-xs text-slate-500">商業類 / 工業類技藝競賽金手獎前三名</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="全國技藝競賽優勝" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="全國技藝競賽優勝" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">全國高級中等學校技藝競賽 優勝</div>
                                     <div class="text-xs text-slate-500">含商業簡報、程式設計、網頁設計等職種</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="全國技能競賽前5名" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="全國技能競賽前5名" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">全國技能競賽 / 分區賽 前 5 名</div>
                                     <div class="text-xs text-slate-500">青年組相關職類</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="全國專題實作競賽" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="全國專題實作競賽" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">全國群科專題實作及創意競賽 獲獎</div>
                                     <div class="text-xs text-slate-500">複賽／決賽優勝或佳作以上</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="全國科展獎項" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="全國科展獎項" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">全國中小學科展 獲獎</div>
                                     <div class="text-xs text-slate-500">佳作或大會獎以上</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="資訊安全或程式競賽" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="資訊安全或程式競賽" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">資訊奧林匹亞 / CTF 資安 / 全國程式競賽</div>
                                     <div class="text-xs text-slate-500">金盾獎、AIS3、NPSC、TOI 等</div>
@@ -356,15 +356,15 @@
                             <i class="ph-fill ph-certificate text-emerald-500"></i> 專業技術士證照
                         </h4>
                         <div class="space-y-2">
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="乙級技術士證照" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="乙級技術士證照" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">乙級技術士證照</div>
                                     <div class="text-xs text-slate-500">軟體應用乙級、網頁設計乙級、數位電子乙級等</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="丙級技術士證照" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="丙級技術士證照" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">丙級技術士證照（2張以上）</div>
                                     <div class="text-xs text-slate-500">相關職類基礎技術士檢定</div>
@@ -378,29 +378,29 @@
                             <i class="ph-fill ph-code text-sky-500"></i> 程式檢定、語文與作品集
                         </h4>
                         <div class="space-y-2">
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="APCS 5級分以上" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="APCS 5級分以上" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">APCS 大學程式設計先修檢測</div>
                                     <div class="text-xs text-slate-500">觀念與實作達門檻級分</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="多益 TOEIC 750分以上" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="多益 TOEIC 750分以上" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">多益 TOEIC 750 分以上</div>
                                     <div class="text-xs text-slate-500">或全民英檢中高級等同級檢定</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="開源或系統作品集" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="開源或系統作品集" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">GitHub 開源專案／完整系統作品集</div>
                                     <div class="text-xs text-slate-500">具上線 Demo、程式碼架構或實際使用案例</div>
                                 </div>
                             </label>
-                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer transition">
-                                <input type="checkbox" name="qual" value="青年儲蓄帳戶方案" onchange="updateMatcherCount()" class="mt-0.5 rounded text-indigo-600 w-4 h-4">
+                            <label class="qual-option flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-300 cursor-pointer transition">
+                                <input type="checkbox" name="qual" value="青年儲蓄帳戶方案" onchange="updateMatcherCount()" class="mt-0.5 rounded text-teal-700 w-4 h-4">
                                 <div class="text-sm">
                                     <div class="font-semibold text-slate-800">青年教育與就業儲蓄帳戶方案</div>
                                     <div class="text-xs text-slate-500">青年就業領航或體驗學習計畫滿 2 年以上</div>
@@ -409,7 +409,7 @@
                         </div>
                     </div>
 
-                    <button onclick="runEligibilityMatch()" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+                    <button onclick="runEligibilityMatch()" class="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-md shadow-teal-900/15 transition flex items-center justify-center gap-2">
                         <i class="ph-bold ph-magnifying-glass-plus text-lg"></i>
                         <span id="matcher-submit-label">開始比對符合的校系</span>
                     </button>
@@ -417,7 +417,7 @@
 
                 <div class="lg:col-span-7 space-y-4">
                     <div id="matcher-result-area" class="bg-white rounded-2xl p-10 border border-slate-200/90 shadow-xs text-center space-y-3">
-                        <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+                        <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto">
                             <i class="ph-duotone ph-list-checks text-3xl"></i>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900">尚未進行資格比對</h3>
@@ -441,7 +441,7 @@
                             <h2 class="text-xl font-extrabold text-slate-900">
                                 我的目標志願清單（<span id="planner-bookmark-count" class="tabular-nums">0</span> 個校系）
                             </h2>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold border border-indigo-200">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200">
                                 <i class="ph-fill ph-star"></i> 本機自動保存・免登入
                             </span>
                         </div>
@@ -450,7 +450,7 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="copyBookmarksSummary()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
+                        <button onclick="copyBookmarksSummary()" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs transition flex items-center gap-1.5">
                             <i class="ph-bold ph-copy"></i> 複製志願文字整理
                         </button>
                         <button onclick="clearAllBookmarks()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-xs font-semibold transition">
@@ -517,7 +517,7 @@
                             </h3>
                             <p class="text-xs text-slate-500 mt-0.5" id="planner-progress-text">已完成 0 / 8 項（0%）</p>
                         </div>
-                        <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-indigo-600 font-medium self-start sm:self-center">
+                        <button onclick="resetChecklist()" class="text-xs text-slate-500 hover:text-teal-700 font-medium self-start sm:self-center">
                             重設預設清單
                         </button>
                     </div>
@@ -536,7 +536,7 @@
                             <option value="面試準備">面試準備</option>
                         </select>
                         <input type="text" id="custom-checklist-input" placeholder="新增自己的待辦（例如：請班導協助確認推薦函）"
-                            class="flex-grow px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                            class="flex-grow px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40">
                         <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition">
                             + 新增
                         </button>
@@ -549,7 +549,7 @@
                 <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs space-y-4">
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                            <i class="ph-fill ph-question text-indigo-600 text-xl"></i> 特殊選才常見 Q&amp;A
+                            <i class="ph-fill ph-question text-teal-700 text-xl"></i> 特殊選才常見 Q&amp;A
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">給第一次準備特選的高中職同學快速解惑。</p>
                     </div>
@@ -581,11 +581,11 @@
                 <div class="pt-3 border-t border-slate-100 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                            <i class="ph-duotone ph-compass text-indigo-600 text-lg"></i> 個人落點區間參考（點選符合自己目前的資歷強度）
+                            <i class="ph-duotone ph-compass text-teal-700 text-lg"></i> 個人落點區間參考（點選符合自己目前的資歷強度）
                         </h3>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" data-lvl="1" onclick="setPlacementLevel(1)" class="placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">基礎證照／專題起步</button>
-                            <button type="button" data-lvl="2" onclick="setPlacementLevel(2)" class="placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">全國優勝／乙級／APCS</button>
+                            <button type="button" data-lvl="2" onclick="setPlacementLevel(2)" class="placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white">全國優勝／乙級／APCS</button>
                             <button type="button" data-lvl="3" onclick="setPlacementLevel(3)" class="placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">金手前3／技能前5／強作品集</button>
                         </div>
                     </div>
@@ -598,7 +598,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                            <i class="ph-duotone ph-chats-teardrop text-indigo-600 text-2xl"></i> 學長姐面試考古題與備審經驗分享牆
+                            <i class="ph-duotone ph-chats-teardrop text-teal-700 text-2xl"></i> 學長姐面試考古題與備審經驗分享牆
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">彙整各校系口試／實作題型與準備建議，歡迎匿名分享你的面試題目造福學弟妹。</p>
                     </div>
@@ -608,17 +608,17 @@
                         <button type="button" data-cat="商管類" onclick="setInterviewCategoryFilter('商管類')" class="exp-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">商管類</button>
                         <button type="button" data-cat="電機電子類" onclick="setInterviewCategoryFilter('電機電子類')" class="exp-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">電機電子</button>
                         <input type="text" oninput="handleInterviewSearch(this.value)" placeholder="搜尋校系或考題關鍵字..."
-                            class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 w-44">
+                            class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 w-44">
                     </div>
                 </div>
 
                 <!-- 匿名投稿摺疊表單 -->
-                <details class="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 overflow-hidden">
-                    <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-indigo-900 hover:bg-indigo-50 transition">
-                        <span class="flex items-center gap-2"><i class="ph-duotone ph-pencil-line text-indigo-600 text-lg"></i> 我要匿名投稿面試考古題與備審心得</span>
-                        <i class="ph-bold ph-caret-down text-indigo-500"></i>
+                <details class="rounded-2xl border border-teal-200/80 bg-teal-50/50 overflow-hidden">
+                    <summary class="px-4 py-3 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm font-bold text-teal-900 hover:bg-teal-50 transition">
+                        <span class="flex items-center gap-2"><i class="ph-duotone ph-pencil-line text-teal-700 text-lg"></i> 我要匿名投稿面試考古題與備審心得</span>
+                        <i class="ph-bold ph-caret-down text-teal-700"></i>
                     </summary>
-                    <form onsubmit="handleInterviewSubmit(event)" class="p-4 border-t border-indigo-100 bg-white space-y-3 text-xs">
+                    <form onsubmit="handleInterviewSubmit(event)" class="p-4 border-t border-teal-100 bg-white space-y-3 text-xs">
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                             <input type="text" id="exp-school" required placeholder="錄取／面試學校（例：臺科大）" class="px-3 py-2 rounded-xl border border-slate-300">
                             <input type="text" id="exp-dept" required placeholder="科系名稱（例：資訊管理系）" class="px-3 py-2 rounded-xl border border-slate-300">
@@ -638,7 +638,7 @@
                         <textarea id="exp-questions" required rows="3" placeholder="請輸入面試被問到的題目（每一行代表一題）..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
                         <textarea id="exp-tips" rows="2" placeholder="給學弟妹的備審或面試建議（選填）..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
                         <div class="flex justify-end">
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs transition">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold shadow-xs transition">
                                 送出匿名分享
                             </button>
                         </div>
@@ -693,7 +693,7 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <button onclick="openAuthModal()" id="cross-lock-action-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+                    <button onclick="openAuthModal()" id="cross-lock-action-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm shadow-teal-900/15 transition flex items-center justify-center gap-2">
                         <i class="ph-bold ph-identification-card text-base"></i>
                         <span>前往登入 / 提交學生證驗證</span>
                     </button>
@@ -734,9 +734,9 @@
                             <div class="text-[11px] text-amber-700">備取總人次</div>
                             <div class="text-lg font-extrabold text-amber-700" id="cross-stat-waitlist">0</div>
                         </div>
-                        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
-                            <div class="text-[11px] text-indigo-700">多校重榜人數（≥2榜）</div>
-                            <div class="text-lg font-extrabold text-indigo-700" id="cross-stat-multi">0</div>
+                        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/80">
+                            <div class="text-[11px] text-teal-800">多校重榜人數（≥2榜）</div>
+                            <div class="text-lg font-extrabold text-teal-800" id="cross-stat-multi">0</div>
                         </div>
                     </div>
 
@@ -744,9 +744,9 @@
                         <div class="relative flex-grow">
                             <i class="ph ph-user-focus absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-lg"></i>
                             <input type="text" id="cross-search-input" oninput="renderCrossResults()" placeholder="輸入遮罩姓名、准考證號或校系關鍵字..."
-                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600">
                         </div>
-                        <select id="cross-year-filter" onchange="renderCrossResults()" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                        <select id="cross-year-filter" onchange="renderCrossResults()" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40">
                             <option value="all">全部放榜年度</option>
                             <option value="116">116 學年度</option>
                             <option value="115">115 學年度</option>
@@ -766,7 +766,7 @@
         <section id="tab-admin" class="tab-section hidden fade-in space-y-6">
             <div id="admin-lock-gate" class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm max-w-2xl mx-auto my-4 space-y-5">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center shrink-0">
                         <i class="ph-duotone ph-shield-warning text-2xl"></i>
                     </div>
                     <div>
@@ -785,7 +785,7 @@ WHERE email = '你的登入信箱';</pre>
                 </div>
 
                 <div class="flex flex-wrap gap-2.5">
-                    <button onclick="openAuthModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs">
+                    <button onclick="openAuthModal()" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs">
                         開啟登入視窗
                     </button>
                     <button onclick="refreshAllData()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
@@ -799,7 +799,7 @@ WHERE email = '你的登入信箱';</pre>
                     <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs">
                         <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
                             <span>驗證申請總數</span>
-                            <i class="ph-fill ph-users text-indigo-500 text-lg"></i>
+                            <i class="ph-fill ph-users text-teal-700 text-lg"></i>
                         </div>
                         <div class="text-2xl font-extrabold text-slate-900 mt-2" id="admin-stat-total">0</div>
                         <div class="text-xs text-slate-600 mt-1">student_verifications</div>
@@ -835,7 +835,7 @@ WHERE email = '你的登入信箱';</pre>
                     <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                                <i class="ph-fill ph-identification-badge text-indigo-600 text-xl"></i> 學生證人工審核佇列
+                                <i class="ph-fill ph-identification-badge text-teal-700 text-xl"></i> 學生證人工審核佇列
                             </h3>
                             <p class="text-xs text-slate-500 mt-0.5">
                                 檢視 60 秒私密 Signed URL 學生證圖片，並切換 <code>pending</code> / <code>approved</code> / <code>rejected</code>。
@@ -898,8 +898,8 @@ WHERE email = '你的登入信箱';</pre>
                         </div>
 
                         <label id="csv-dropzone" ondragover="handleCsvDragOver(event)" ondragleave="handleCsvDragLeave(event)" ondrop="handleCsvDrop(event)"
-                            class="flex flex-col items-center justify-center px-6 py-7 border-2 border-dashed border-slate-300 rounded-2xl hover:border-indigo-400 hover:bg-indigo-50/30 cursor-pointer transition text-center">
-                            <i class="ph-duotone ph-cloud-arrow-up text-4xl text-indigo-500 mb-1.5"></i>
+                            class="flex flex-col items-center justify-center px-6 py-7 border-2 border-dashed border-slate-300 rounded-2xl hover:border-teal-400 hover:bg-teal-50/40 cursor-pointer transition text-center">
+                            <i class="ph-duotone ph-cloud-arrow-up text-4xl text-teal-700 mb-1.5"></i>
                             <span id="csv-import-filename" class="font-semibold text-slate-700 text-xs sm:text-sm">拖曳 CSV 檔案到此處，或點擊選擇檔案（UTF-8 / Excel CSV）</span>
                             <span class="text-[11px] text-slate-600 mt-1">簡章「資格標籤」多項請以 <code>|</code> 分隔；交叉查榜請僅匯入公開遮罩姓名</span>
                             <input type="file" id="csv-import-file" accept=".csv,text/csv" onchange="handleCsvFileSelect(event)" class="hidden">
@@ -913,7 +913,7 @@ WHERE email = '你的登入信箱';</pre>
                                 <span>已核對官方來源，將本批匯入資料標記為 <strong>已核實官方資料 (is_official = true)</strong></span>
                             </label>
                             <button type="button" id="csv-import-submit-btn" disabled onclick="executeCsvBatchImport()"
-                                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-xs shadow-xs transition">
+                                class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-xs shadow-xs transition">
                                 確認批次寫入 Supabase
                             </button>
                         </div>
@@ -925,7 +925,7 @@ WHERE email = '你的登入信箱';</pre>
                     <summary class="p-5 cursor-pointer list-none flex items-center justify-between hover:bg-slate-50 transition">
                         <div>
                             <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                                <i class="ph-fill ph-plus-circle text-indigo-600 text-xl"></i> 新增校系簡章至 Supabase（public.brochures）
+                                <i class="ph-fill ph-plus-circle text-teal-700 text-xl"></i> 新增校系簡章至 Supabase（public.brochures）
                             </h3>
                             <p class="text-xs text-slate-500 mt-0.5">點擊展開表單，直接將核實後的簡章寫入資料庫。</p>
                         </div>
@@ -996,7 +996,7 @@ WHERE email = '你的登入信箱';</pre>
                                 <input type="checkbox" id="adm-b-official" class="rounded text-emerald-600">
                                 <span>我已核對官方簡章原文，標記為 <strong>已核實官方簡章 (is_official = true)</strong></span>
                             </label>
-                            <button type="submit" id="adm-b-submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition">
+                            <button type="submit" id="adm-b-submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs shadow-xs transition">
                                 寫入 Supabase 簡章資料表
                             </button>
                         </div>
@@ -1026,7 +1026,7 @@ WHERE email = '你的登入信箱';</pre>
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in thin-scroll">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-sm z-10">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
                         <i class="ph-bold ph-user-circle text-xl"></i>
                     </div>
                     <div>
@@ -1068,7 +1068,7 @@ WHERE email = '你的登入信箱';</pre>
                     </div>
 
                     <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-                        <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="py-1.5 rounded-lg bg-white text-indigo-600 shadow-xs transition">
+                        <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="py-1.5 rounded-lg bg-white text-teal-700 shadow-xs transition">
                             已有帳號登入
                         </button>
                         <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
@@ -1079,16 +1079,16 @@ WHERE email = '你的登入信箱';</pre>
                     <form id="login-form" onsubmit="handleSupabaseLogin(event)" class="space-y-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">電子信箱（Gmail / 學校信箱皆可）*</label>
-                            <input type="email" id="login-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 focus:outline-none">
+                            <input type="email" id="login-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600 focus:outline-none">
                         </div>
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-xs font-semibold text-slate-700">密碼 *</label>
-                                <button type="button" onclick="handleForgotPassword()" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800">忘記密碼？</button>
+                                <button type="button" onclick="handleForgotPassword()" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">忘記密碼？</button>
                             </div>
-                            <input type="password" id="login-password" required minlength="6" placeholder="請輸入密碼（至少 6 碼）" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 focus:outline-none">
+                            <input type="password" id="login-password" required minlength="6" placeholder="請輸入密碼（至少 6 碼）" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600 focus:outline-none">
                         </div>
-                        <button type="submit" id="login-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+                        <button type="submit" id="login-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition">
                             Email 登入
                         </button>
                     </form>
@@ -1096,17 +1096,17 @@ WHERE email = '你的登入信箱';</pre>
                     <form id="register-form" onsubmit="handleSupabaseRegister(event)" class="hidden space-y-2.5">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">顯示姓名 *</label>
-                            <input type="text" id="reg-name" required placeholder="請輸入姓名或暱稱" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 focus:outline-none">
+                            <input type="text" id="reg-name" required placeholder="請輸入姓名或暱稱" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">電子信箱（個人 Gmail 或學校信箱皆可）*</label>
-                            <input type="email" id="reg-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 focus:outline-none">
+                            <input type="email" id="reg-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">設定密碼（至少 6 碼）*</label>
-                            <input type="password" id="reg-password" required minlength="6" placeholder="請設定至少 6 碼密碼" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 focus:outline-none">
+                            <input type="password" id="reg-password" required minlength="6" placeholder="請設定至少 6 碼密碼" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:border-teal-600 focus:outline-none">
                         </div>
-                        <button type="submit" id="register-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+                        <button type="submit" id="register-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition">
                             建立新帳號
                         </button>
                     </form>
@@ -1119,7 +1119,7 @@ WHERE email = '你的登入信箱';</pre>
                     <form id="verification-upload-form" onsubmit="handleVerificationSubmit(event)" class="space-y-3.5 border-t border-slate-100 pt-4">
                         <div>
                             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                                <i class="ph-fill ph-identification-card text-indigo-600"></i> 申請／補交學生證驗證（解鎖交叉查榜）
+                                <i class="ph-fill ph-identification-card text-teal-700"></i> 申請／補交學生證驗證（解鎖交叉查榜）
                             </h4>
                             <p class="text-[11px] text-slate-500 mt-0.5">一般功能不需驗證；若需查詢交叉查榜，請上傳含註冊章之學生證。</p>
                         </div>
@@ -1127,30 +1127,30 @@ WHERE email = '你的登入信箱';</pre>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">就讀學校 *</label>
-                                <input type="text" id="verif-school" required placeholder="例如：國立臺中家商" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:outline-none">
+                                <input type="text" id="verif-school" required placeholder="例如：國立臺中家商" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">科別 / 班級 *</label>
-                                <input type="text" id="verif-dept" required placeholder="例如：資料處理科 三甲" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:outline-none">
+                                <input type="text" id="verif-dept" required placeholder="例如：資料處理科 三甲" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:outline-none">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">學號 *</label>
-                            <input type="text" id="verif-student-number" required placeholder="請輸入學號" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/40 focus:outline-none">
+                            <input type="text" id="verif-student-number" required placeholder="請輸入學號" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-600/40 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">學生證圖檔（JPG / PNG / WebP，上限 5MB）*</label>
-                            <label class="mt-1 flex flex-col items-center justify-center px-4 py-5 border-2 border-slate-300 border-dashed rounded-xl hover:border-indigo-400 hover:bg-indigo-50/30 cursor-pointer transition">
-                                <i class="ph-duotone ph-upload-simple text-2xl text-indigo-500 mb-1"></i>
+                            <label class="mt-1 flex flex-col items-center justify-center px-4 py-5 border-2 border-slate-300 border-dashed rounded-xl hover:border-teal-400 hover:bg-teal-50/40 cursor-pointer transition">
+                                <i class="ph-duotone ph-upload-simple text-2xl text-teal-700 mb-1"></i>
                                 <span class="text-xs font-medium text-slate-700 text-center" id="upload-filename">點擊選擇學生證照片</span>
                                 <span class="text-[11px] text-slate-600 mt-0.5">檔案存於私有空間，僅本人與審核管理員可讀取</span>
                                 <input type="file" id="verif-file-input" accept="image/jpeg,image/png,image/webp" required onchange="handleFileSelect(event)" class="hidden">
                             </label>
                         </div>
 
-                        <button type="submit" id="verif-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+                        <button type="submit" id="verif-submit-btn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition">
                             上傳學生證並送出人工審核
                         </button>
                     </form>
@@ -1170,7 +1170,7 @@ WHERE email = '你的登入信箱';</pre>
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in thin-scroll">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-sm z-10">
                 <div>
-                    <span id="modal-dept-year" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">簡章詳情</span>
+                    <span id="modal-dept-year" class="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full">簡章詳情</span>
                     <h3 id="modal-dept-title" class="font-bold text-slate-900 text-lg mt-1">校系詳情</h3>
                 </div>
                 <button onclick="closeBrochureModal()" aria-label="關閉簡章詳情" class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
