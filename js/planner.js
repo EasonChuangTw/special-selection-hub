@@ -450,17 +450,21 @@ function renderScheduleSection() {
             homeBanner.classList.remove("hidden");
             homeBanner.innerHTML = `
                 <div class="flex items-center gap-3 min-w-0">
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 whitespace-nowrap ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
                     <div class="min-w-0">
                         <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(nextEvent.title)}</div>
-                        <div class="text-[11px] text-slate-500">${escapeHtml(nextEvent.date)}${nextEvent.endDate ? ` ～ ${escapeHtml(nextEvent.endDate)}` : ""} · ${escapeHtml(nextEvent.source)}</div>
+                        <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-600 tabular-nums mt-0.5">
+                            <span class="whitespace-nowrap">${escapeHtml(nextEvent.date)}${nextEvent.endDate ? ` ～ ${escapeHtml(nextEvent.endDate)}` : ""}</span>
+                            <span aria-hidden="true" class="text-slate-300">·</span>
+                            <span class="whitespace-nowrap">${escapeHtml(nextEvent.source)}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold transition">
+                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition whitespace-nowrap">
                         加入行事曆 (.ics)
                     </button>
-                    <button onclick="switchTab('planner')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                    <button onclick="switchTab('planner')" class="px-3 py-1.5 rounded-xl bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700 text-xs font-semibold transition whitespace-nowrap">
                         管理全部日程
                     </button>
                 </div>
