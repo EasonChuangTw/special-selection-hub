@@ -160,7 +160,7 @@ function renderTrendsAndPlacement() {
     chartContainer.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
             <div class="lg:col-span-7 space-y-3">
-                <div class="grid gap-3 items-end h-56 pt-4 px-3 bg-[#faf9f5] rounded-2xl border border-[#e6e3da]" style="grid-template-columns: repeat(${Math.min(4, series.length)}, minmax(0, 1fr))">
+                <div class="grid gap-3 items-end h-56 pt-4 px-4 bg-[#f7f7f5] rounded-xl border border-[#e5e5e0]" style="grid-template-columns: repeat(${Math.min(4, series.length)}, minmax(0, 1fr))">
                     ${series.map(s => {
                         const totalH = Math.max(22, Math.round((s.totalQuota / maxQuota) * 145));
                         const infoPct = s.totalQuota ? Math.round((s.infoQuota / s.totalQuota) * 100) : 33;
@@ -168,22 +168,22 @@ function renderTrendsAndPlacement() {
                         const eePct = Math.max(0, 100 - infoPct - bizPct);
                         return `
                             <div class="flex flex-col items-center justify-end gap-1.5 h-full pb-2 group">
-                                <div class="text-xs font-extrabold text-teal-800 tabular-nums">${s.totalQuota.toLocaleString()} 名</div>
-                                <div class="w-11 sm:w-14 rounded-xl overflow-hidden shadow-xs group-hover:scale-[1.03] transition-transform flex flex-col justify-end border border-white/70" style="height: ${totalH}px" title="${escapeHtml(s.year)}學年度 總名額 ${s.totalQuota} 名">
-                                    <div style="height: ${eePct}%" class="bg-sky-600/80"></div>
-                                    <div style="height: ${bizPct}%" class="bg-amber-400"></div>
-                                    <div style="height: ${infoPct}%" class="bg-teal-700"></div>
+                                <div class="text-[11px] sm:text-xs font-bold text-[#1e3a5f] tabular-nums whitespace-nowrap">${s.totalQuota.toLocaleString()} 名</div>
+                                <div class="w-10 sm:w-14 rounded-lg overflow-hidden group-hover:opacity-90 transition-opacity flex flex-col justify-end border border-white/80" style="height: ${totalH}px" title="${escapeHtml(s.year)}學年度 總名額 ${s.totalQuota} 名">
+                                    <div style="height: ${eePct}%" class="bg-[#b8c7d9]"></div>
+                                    <div style="height: ${bizPct}%" class="bg-[#5b7fa6]"></div>
+                                    <div style="height: ${infoPct}%" class="bg-[#1e3a5f]"></div>
                                 </div>
-                                <div class="text-xs font-bold text-slate-700 tabular-nums">${escapeHtml(s.year)} 年</div>
+                                <div class="text-[11px] sm:text-xs font-semibold text-[#4a5056] tabular-nums whitespace-nowrap">${escapeHtml(s.year)} 年</div>
                             </div>
                         `;
                     }).join("")}
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#646b72] px-1">
                     <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-teal-700"></span> 資訊資管</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> 商管財經</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-600/80"></span> 電機工程與其他</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#1e3a5f]"></span> 資訊資管</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#5b7fa6]"></span> 商管財經</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#b8c7d9]"></span> 電機工程與其他</span>
                     </div>
                     <span>柱狀高度依各年度總招生名額繪製</span>
                 </div>
@@ -191,12 +191,12 @@ function renderTrendsAndPlacement() {
 
             <div class="lg:col-span-5 space-y-2.5">
                 ${series.map(s => `
-                    <div class="p-3.5 rounded-xl bg-[#faf9f5] border border-[#e6e3da] text-xs flex items-start justify-between gap-3">
+                    <div class="p-3.5 rounded-xl bg-[#f7f7f5] border border-[#e5e5e0] text-xs flex items-start justify-between gap-3">
                         <div>
-                            <div class="font-bold text-slate-900 tabular-nums">${escapeHtml(s.year)} 學年度 · 共 ${s.totalQuota.toLocaleString()} 名</div>
-                            <div class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(s.note)}</div>
+                            <div class="font-semibold text-[#1a1d1f] tabular-nums">${escapeHtml(s.year)} 學年度 · 共 ${s.totalQuota.toLocaleString()} 名</div>
+                            <div class="text-[#4a5056] mt-0.5 leading-relaxed">${escapeHtml(s.note)}</div>
                         </div>
-                        <span class="shrink-0 px-2 py-0.5 rounded-md bg-white border border-[#e6e3da] font-mono text-[11px] text-teal-800 font-semibold tabular-nums">書審均 ${s.avgReviewWeight}%</span>
+                        <span class="shrink-0 px-2 py-0.5 rounded bg-white border border-[#e5e5e0] font-mono text-[11px] text-[#1e3a5f] font-medium tabular-nums">書審均 ${s.avgReviewWeight}%</span>
                     </div>
                 `).join("")}
             </div>
@@ -234,43 +234,43 @@ function renderTrendsAndPlacement() {
     });
 
     const renderBucket = (title, badgeCls, icon, desc, items) => `
-        <div class="rounded-2xl border border-[#e6e3da] bg-white p-4 space-y-3">
+        <div class="rounded-xl border border-[#e5e5e0] bg-white p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badgeCls}">
-                    <i class="ph-duotone ${icon} text-sm"></i> ${title}
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeCls}">
+                    <i class="ph ${icon} text-sm"></i> ${title}
                 </span>
-                <span class="text-xs font-bold text-slate-500">${items.length} 校系</span>
+                <span class="text-xs font-semibold text-[#646b72] tabular-nums">${items.length} 校系</span>
             </div>
-            <p class="text-[11px] text-slate-500">${desc}</p>
+            <p class="text-[11px] text-[#646b72]">${desc}</p>
             <div class="space-y-2 max-h-60 overflow-y-auto thin-scroll pr-1">
                 ${items.length === 0
-                    ? `<div class="p-3 rounded-xl bg-[#faf9f5] text-center text-xs text-slate-400">目前強度條件下無此區間校系</div>`
+                    ? `<div class="p-3 rounded-lg bg-[#f7f7f5] text-center text-xs text-[#646b72]">目前強度條件下無此區間校系</div>`
                     : items.slice(0, 15).map(it => `
-                        <div class="p-2.5 rounded-xl bg-[#faf9f5] border border-[#e6e3da] text-xs flex items-center justify-between gap-2">
+                        <div class="p-2.5 rounded-lg bg-[#f7f7f5] border border-[#e5e5e0] text-xs flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="font-bold text-slate-900 truncate">${escapeHtml(it.school_name)} <span class="text-teal-700">${escapeHtml(it.department_name)}</span></div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(it.academic_year)} 年 · 名額 ${escapeHtml(it.quota)} 名 ${it.is_demo ? "· 模擬樣本" : "· 官方"}</div>
+                                <div class="font-semibold text-[#1a1d1f] truncate">${escapeHtml(it.school_name)} <span class="text-[#1e3a5f]">${escapeHtml(it.department_name)}</span></div>
+                                <div class="text-[11px] text-[#646b72] mt-0.5 tabular-nums">${escapeHtml(it.academic_year)} 年 · 名額 ${escapeHtml(it.quota)} 名 ${it.is_demo ? "· 模擬樣本" : "· 官方"}</div>
                             </div>
-                            <button onclick="openBrochureModal('${escapeHtml(String(it.id))}')" class="shrink-0 text-[11px] font-semibold text-teal-700 hover:underline">詳情</button>
+                            <button onclick="openBrochureModal('${escapeHtml(String(it.id))}')" class="shrink-0 text-[11px] font-medium text-[#1e3a5f] hover:underline">詳情</button>
                         </div>
                     `).join("")
                 }
-                ${items.length > 15 ? `<div class="text-center text-[11px] text-slate-400 pt-1">僅列出前 15 所，完整共 ${items.length} 校系</div>` : ""}
+                ${items.length > 15 ? `<div class="text-center text-[11px] text-[#646b72] pt-1">僅列出前 15 所，完整共 ${items.length} 校系</div>` : ""}
             </div>
         </div>
     `;
 
     placementContainer.innerHTML = `
-        ${renderBucket("夢幻衝刺", "bg-rose-50 text-rose-700 border-rose-200", "ph-flame", "頂尖國立或名額極少（≤2 名），建議搭配亮眼競賽／作品集衝刺。", buckets.dream)}
-        ${renderBucket("目標校系", "bg-teal-50 text-teal-800 border-teal-200", "ph-target", "條件契合度佳，適合作為主要備審與面試重點準備。", buckets.target)}
-        ${renderBucket("安全保底", "bg-emerald-50 text-emerald-700 border-emerald-200", "ph-shield-check", "條件具明顯優勢或名額較充裕，建議配置 1～2 所降低落榜風險。", buckets.safe)}
+        ${renderBucket("夢幻衝刺", "bg-[#fbf1f0] text-[#a64438] border-[#e8cbc8]", "ph-flame", "頂尖國立或名額極少（≤2 名），建議搭配亮眼競賽／作品集衝刺。", buckets.dream)}
+        ${renderBucket("目標校系", "bg-[#eff4f8] text-[#1e3a5f] border-[#d3e0ec]", "ph-target", "條件契合度佳，適合作為主要備審與面試重點準備。", buckets.target)}
+        ${renderBucket("安全保底", "bg-[#eef6f1] text-[#2f6f4e] border-[#cfe5d8]", "ph-shield-check", "條件具明顯優勢或名額較充裕，建議配置 1～2 所降低落榜風險。", buckets.safe)}
     `;
 
     document.querySelectorAll(".placement-lvl-btn").forEach(btn => {
         const active = Number(btn.dataset.lvl) === score;
         btn.className = active
-            ? "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white shadow-xs transition"
-            : "placement-lvl-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#f1efe9] hover:bg-[#e6e3da] text-slate-700 transition";
+            ? "placement-lvl-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1e3a5f] text-white transition"
+            : "placement-lvl-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#f2f2ee] hover:bg-[#e5e5e0] text-[#4a5056] transition";
     });
 }
 
@@ -376,43 +376,43 @@ function renderInterviewWall() {
     }
 
     container.innerHTML = filtered.map(post => `
-        <article class="bg-white rounded-2xl border ${post.isLocalUser ? "border-teal-500/60 ring-1 ring-teal-500/20" : "border-[#e6e3da]"} p-5 shadow-xs flex flex-col justify-between gap-4 card-hover">
+        <article class="bg-white rounded-xl border ${post.isLocalUser ? "border-[#1e3a5f]" : "border-[#e5e5e0]"} p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 card-hover">
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#edf7f5] text-teal-800 tabular-nums">${escapeHtml(post.year)} 學年度</span>
-                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#f1efe9] text-slate-700">${escapeHtml(post.category)}</span>
+                        <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#eff4f8] text-[#1e3a5f] tabular-nums">${escapeHtml(post.year)} 學年度</span>
+                        <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#f2f2ee] text-[#4a5056]">${escapeHtml(post.category)}</span>
                         ${post.isDemo
-                            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">展示範例</span>`
-                            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">我的匿名投稿</span>`
+                            ? `<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#faf5eb] text-[#8a5a18] border border-[#e7d7b8]">展示範例</span>`
+                            : `<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#eef6f1] text-[#2f6f4e] border border-[#cfe5d8]">我的匿名投稿</span>`
                         }
                     </div>
-                    <span class="text-[11px] text-slate-500 font-mono tabular-nums">${escapeHtml(post.createdAt)}</span>
+                    <span class="text-[11px] text-[#646b72] font-mono tabular-nums">${escapeHtml(post.createdAt)}</span>
                 </div>
 
                 <div>
-                    <h4 class="font-extrabold text-slate-900 text-base">${escapeHtml(post.school)} <span class="text-teal-700">${escapeHtml(post.department)}</span></h4>
-                    <div class="text-xs text-emerald-700 font-semibold mt-0.5">${escapeHtml(post.resultTag)}</div>
+                    <h4 class="font-bold text-[#1a1d1f] text-base">${escapeHtml(post.school)} <span class="text-[#1e3a5f]">${escapeHtml(post.department)}</span></h4>
+                    <div class="text-xs text-[#2f6f4e] font-medium mt-0.5">${escapeHtml(post.resultTag)}</div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-[#faf9f5] border border-[#e6e3da] space-y-1.5">
-                    <div class="text-[11px] font-bold text-slate-600 flex items-center gap-1">
-                        <i class="ph-duotone ph-chats-circle text-teal-700 text-sm"></i> 面試考古題紀錄
+                <div class="p-4 rounded-lg bg-[#f7f7f5] border border-[#e5e5e0] space-y-1.5">
+                    <div class="text-[11px] font-semibold text-[#4a5056] flex items-center gap-1.5">
+                        <i class="ph ph-chats-circle text-[#1e3a5f] text-sm"></i> 面試考古題紀錄
                     </div>
-                    <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700 leading-relaxed">
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs text-[#4a5056] leading-relaxed">
                         ${(post.questions || []).map(q => `<li>${escapeHtml(q)}</li>`).join("")}
                     </ol>
                 </div>
 
-                ${post.tips ? `<p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">備審與準備心得：</strong>${escapeHtml(post.tips)}</p>` : ""}
+                ${post.tips ? `<p class="text-xs text-[#4a5056] leading-relaxed"><strong class="text-[#1a1d1f]">備審與準備心得：</strong>${escapeHtml(post.tips)}</p>` : ""}
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#e6e3da] text-xs">
-                <button onclick="copyInterviewPost('${escapeHtml(post.id)}')" class="text-teal-700 hover:text-teal-900 font-semibold inline-flex items-center gap-1">
-                    <i class="ph-bold ph-copy"></i> 複製題目與心得
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#e5e5e0] text-xs">
+                <button onclick="copyInterviewPost('${escapeHtml(post.id)}')" class="text-[#1e3a5f] hover:underline font-medium inline-flex items-center gap-1">
+                    <i class="ph ph-copy"></i> 複製題目與心得
                 </button>
                 ${post.isLocalUser ? `
-                    <button onclick="deleteUserInterviewPost('${escapeHtml(post.id)}')" class="text-slate-500 hover:text-rose-600 inline-flex items-center gap-1">
+                    <button onclick="deleteUserInterviewPost('${escapeHtml(post.id)}')" class="text-[#646b72] hover:text-[#a64438] inline-flex items-center gap-1">
                         <i class="ph ph-trash"></i> 刪除
                     </button>
                 ` : ""}
