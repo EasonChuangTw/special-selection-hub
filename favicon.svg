@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1E3A5F"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#F7F7F5" stroke-opacity="0.18" stroke-width="1.5"/>
-  <!-- 極簡書卷與學士帽幾何輪廓 -->
-  <path d="M32 19L13 28L32 37L51 28L32 19Z" fill="#F7F7F5"/>
-  <path d="M21 33V41.5C21 44.2 26 46.8 32 46.8C38 46.8 43 44.2 43 41.5V33L32 38.4L21 33Z" fill="#D3E0EC"/>
-  <path d="M47.5 30V41" stroke="#D3E0EC" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="47.5" cy="42.5" r="2.2" fill="#F7F7F5"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#8C6A4A"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#FCF9F2" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- 紙本學士帽與書頁輪廓（奶油米白 × 森林綠 × 暖赭流蘇） -->
+  <path d="M32 18.5L13 27.5L32 36.5L51 27.5L32 18.5Z" fill="#FCF9F2"/>
+  <path d="M21 32.8V41.2C21 44 26 46.6 32 46.6C38 46.6 43 44 43 41.2V32.8L32 38L21 32.8Z" fill="#E3DAC9"/>
+  <path d="M24 38.2C26.5 39.6 29.2 40.3 32 40.3C34.8 40.3 37.5 39.6 40 38.2" stroke="#5A7260" stroke-width="2" stroke-linecap="round"/>
+  <path d="M47.5 29.8V40.5" stroke="#D4A359" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="47.5" cy="42.4" r="2.4" fill="#D4A359"/>
 </svg>
