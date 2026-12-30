@@ -1,49 +1,168 @@
-/* 特殊選才資訊與交叉查榜平台 — 文青極簡墨藍 × 技優甄審清晰架構（Operate Mode） */
+/* =====================================================================
+ * 台灣大專院校特殊選才資訊整合平台 — 全站設計系統
+ * 風格定位：Japanese Editorial × Vintage Cream Notebook Paper × Modern EdTech
+ * 日系文青編輯風格 × 復古奶油筆記紙質感 × 現代教育科技平台
+ *
+ * 維護說明：
+ * 1. 所有色票、陰影與字體集中於 :root CSS Variables 管理。
+ * 2. 復古紙張微噪點與微皺摺起伏僅套用於最外層背景（body::before / body::after），
+ *    採 fixed + pointer-events: none，不遮擋任何點擊，卡片維持潔淨紙面。
+ * ===================================================================== */
+
 :root {
-    --surface-bg: #f7f7f5;
-    --surface-card: #ffffff;
-    --surface-subtle: #f2f2ee;
-    --surface-bar: #efefeb;
-    --border-hairline: #e5e5e0;
-    --border-strong: #d4d4ce;
-    --ink-primary: #1a1d1f;
-    --ink-secondary: #4a5056;
-    --ink-muted: #646b72;
-    --brand-primary: #1e3a5f;
-    --brand-primary-hover: #162c46;
-    --brand-soft: #eff4f8;
-    --brand-border: #d3e0ec;
-    --state-ok: #2f6f4e;
-    --state-ok-soft: #eef6f1;
-    --state-warn: #8a5a18;
-    --state-warn-soft: #faf5eb;
-    --state-err: #a64438;
-    --state-err-soft: #fbf1f0;
-    --shadow-card: 0 1px 2px rgba(26, 29, 31, 0.035);
-    --shadow-card-hover: 0 6px 18px -10px rgba(26, 29, 31, 0.12);
-    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    /* ---- 核心紙張與表面色 ---- */
+    --color-bg-paper: #F7F3EB;           /* 網頁主背景：復古奶油米白紙張色 */
+    --color-bg-card: #FCF9F2;            /* 卡片 / 內容區塊背景：淺燕麥米白 */
+    --color-bg-subtle: #F2ECE0;          /* 次要凹槽底色：輸入框、表頭、分頁底槽 */
+    --color-bg-ribbon: #EFE8DA;          /* 頂部狀態微條底色 */
+
+    /* ---- 邊框與分隔線 ---- */
+    --color-border: #E3DAC9;             /* 主要邊框與表格分隔線：淺卡其細線 */
+    --color-border-strong: #D3C5AE;      /* 輸入框預設邊框與強調邊線 */
+
+    /* ---- 主色調：原木咖啡色 ---- */
+    --color-primary: #8C6A4A;            /* 主要按鈕、重點操作與主色標記 */
+    --color-primary-hover: #735438;      /* 主色 Hover；同時用於淺底高對比咖啡字色 */
+    --color-primary-soft: #F3EBE0;       /* 原木淡底（選中態、次要標籤） */
+    --color-primary-soft-hover: #E9DEC9; /* 原木淡底 Hover */
+    --color-primary-border: #D9C7B0;     /* 原木淡邊框 */
+
+    /* ---- 點綴色：森林綠 ---- */
+    --color-accent-forest: #5A7260;      /* 森林綠：官方標記、正向提示、分類 */
+    --color-accent-forest-ink: #3E5343;  /* 森林綠高對比文字色（WCAG AA） */
+    --color-accent-forest-soft: #EBF1EC; /* 森林綠淡底 */
+    --color-accent-forest-border: #C5D4C8;/* 森林綠淡邊框 */
+
+    /* ---- 輔助點綴色：暖赭黃 ---- */
+    --color-accent-ochre: #D4A359;       /* 暖赭黃：重點提醒、名額標籤、圖表序列 */
+    --color-accent-ochre-ink: #7A561E;   /* 暖赭黃高對比文字色（WCAG AA） */
+    --color-accent-ochre-soft: #F9F0DE;  /* 暖赭黃淡底 */
+    --color-accent-ochre-border: #E5CFA4;/* 暖赭黃淡邊框 */
+
+    /* ---- 語意狀態：暖磚紅（錯誤 / 退回 / 撞期警示） ---- */
+    --color-state-rust: #A24A3C;
+    --color-state-rust-soft: #F9ECE9;
+    --color-state-rust-border: #E4C4BC;
+
+    /* ---- 文字色階層（以深濃縮咖啡取代純黑） ---- */
+    --color-text-primary: #3B312B;       /* 主要文字：深濃縮咖啡色 */
+    --color-text-body: #554840;          /* 一般內文：溫潤深棕 */
+    --color-text-secondary: #786B61;     /* 次要說明文字：暖灰棕 */
+    --color-text-muted-soft: #5F534A;    /* 淺卡其／淡色底上的次要字色（確保 AA 對比） */
+
+    /* ---- 暖棕色陰影（禁用生硬純黑） ---- */
+    --shadow-card: 0 1px 2px rgba(59, 49, 43, 0.045), 0 4px 12px -4px rgba(59, 49, 43, 0.06);
+    --shadow-card-hover: 0 2px 5px rgba(59, 49, 43, 0.06), 0 10px 24px -10px rgba(59, 49, 43, 0.12);
+    --shadow-dialog: 0 8px 24px -8px rgba(59, 49, 43, 0.16), 0 24px 48px -20px rgba(59, 49, 43, 0.22);
+
+    /* ---- 字體系統 ---- */
+    --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    --font-sans: "Noto Sans TC", "Inter", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* =====================================================================
+ * 1. 全域基底與復古奶油筆記紙背景（Vintage Cream Notebook Paper）
+ * ===================================================================== */
 html {
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
 }
 
 body {
-    background-color: var(--surface-bg);
-    color: var(--ink-primary);
-    line-height: 1.68;
-    caret-color: var(--brand-primary);
+    background-color: var(--color-bg-paper);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.72;
+    caret-color: var(--color-primary);
     -webkit-tap-highlight-color: transparent;
 }
 
+/* 第一層背景疊層：極細微紙張纖維顆粒（inline SVG feTurbulence，透明度 0.038） */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.038;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.21  0 0 0 0 0.15  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+    background-size: 260px 260px;
+}
+
+/* 第二層背景疊層：自然不規則紙面微皺摺與柔和起伏（斜向柔光折脊＋大尺度明暗過渡，乾淨無污漬） */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        /* 柔和紙面明暗起伏（大尺度波紋） */
+        radial-gradient(ellipse 62% 38% at 14% 18%, rgba(255, 253, 248, 0.78) 0%, transparent 62%),
+        radial-gradient(ellipse 52% 44% at 84% 22%, rgba(140, 106, 74, 0.068) 0%, transparent 56%),
+        radial-gradient(ellipse 58% 42% at 46% 68%, rgba(140, 106, 74, 0.062) 0%, transparent 60%),
+        radial-gradient(ellipse 48% 36% at 82% 84%, rgba(255, 253, 247, 0.68) 0%, transparent 58%),
+        radial-gradient(ellipse 40% 30% at 22% 78%, rgba(180, 144, 102, 0.055) 0%, transparent 55%),
+        /* 極淡不規則斜向微皺摺折脊（相鄰微亮與微暗帶營造紙張自然微褶，非深色折痕） */
+        linear-gradient(118deg, transparent 16%, rgba(140, 106, 74, 0.055) 26%, rgba(255, 253, 248, 0.52) 29%, transparent 39%),
+        linear-gradient(236deg, transparent 34%, rgba(115, 84, 56, 0.048) 46%, rgba(255, 253, 247, 0.45) 49%, transparent 60%),
+        linear-gradient(154deg, transparent 58%, rgba(140, 106, 74, 0.045) 69%, rgba(255, 252, 245, 0.40) 72%, transparent 82%),
+        linear-gradient(62deg, transparent 8%, rgba(140, 106, 74, 0.04) 17%, rgba(255, 253, 248, 0.36) 20%, transparent 29%);
+}
+
+/* 確保主要頁面層級在紙張光影層之上，同時不干擾 fixed 導覽列與彈窗 */
+body > div:not(.fixed),
+body > header,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================================================
+ * 2. 日系編輯排版與字體層級
+ * ===================================================================== */
+.font-editorial,
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+    color: var(--color-text-primary);
+}
+
+h1 {
+    font-weight: 700;
+    letter-spacing: 0.015em;
+}
+
+h2 {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.38;
+}
+
+h3 {
+    font-weight: 700;
+    letter-spacing: 0.008em;
+    line-height: 1.45;
+}
+
+h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
 ::selection {
-    background-color: #d3e0ec;
-    color: #13263d;
+    background-color: #E7D8C0;
+    color: var(--color-text-primary);
 }
 
 :focus-visible {
-    outline: 2px solid var(--brand-primary);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
@@ -66,67 +185,170 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
-/* 統一既有動態渲染工具類至極簡靜謐墨藍，杜絕多餘雜色 */
-.bg-indigo-600,
-.bg-teal-700 { background-color: var(--brand-primary) !important; }
-.hover\:bg-indigo-700:hover,
-.hover\:bg-teal-800:hover { background-color: var(--brand-primary-hover) !important; }
-.text-indigo-600,
-.text-indigo-700,
-.text-teal-700,
-.text-teal-800 { color: var(--brand-primary) !important; }
-.hover\:text-indigo-600:hover,
-.hover\:text-indigo-800:hover,
-.hover\:text-teal-700:hover,
-.hover\:text-teal-900:hover { color: var(--brand-primary-hover) !important; }
-.bg-indigo-50,
-.bg-teal-50 { background-color: var(--brand-soft) !important; }
-.bg-indigo-100,
-.bg-teal-100 { background-color: #e3ecf4 !important; }
-.border-indigo-100,
-.border-indigo-200,
-.border-teal-100,
-.border-teal-200 { border-color: var(--brand-border) !important; }
-.hover\:border-indigo-300:hover,
-.hover\:border-teal-400:hover,
-.hover\:border-teal-500:hover { border-color: #9bb3cb !important; }
-
-/* 極簡紙感細線邊框與純淨中性底色 */
-.border-slate-200,
-.border-slate-200\/90,
-.border-slate-200\/80,
-.border-\[\#e6e3da\] {
-    border-color: var(--border-hairline) !important;
+#stat-dept-count,
+#stat-links-count {
+    font-family: var(--font-serif);
 }
 
-.bg-slate-50,
-.bg-slate-50\/70,
-.bg-slate-50\/80,
-.bg-slate-50\/90,
-.bg-\[\#faf9f5\] {
-    background-color: var(--surface-bg) !important;
-}
-
-.shadow-xs {
-    box-shadow: var(--shadow-card);
-}
-
-/* 輕盈文青刊頭區塊（無厚重深色背景，以留白與細線撐起質感） */
-.editorial-masthead {
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-hairline);
+/* =====================================================================
+ * 3. 可重用元件類別（卡片、按鈕、表單、表格、徽章）
+ * ===================================================================== */
+.paper-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
     border-radius: 1rem;
     box-shadow: var(--shadow-card);
 }
 
+.editorial-masthead {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+}
+
+.card-hover {
+    transition: transform 0.18s var(--ease-editorial), box-shadow 0.18s var(--ease-editorial), border-color 0.18s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-primary-border);
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* 按鈕系統 */
+.btn-wood {
+    background-color: var(--color-primary);
+    color: #FCF9F2;
+    border: 1px solid var(--color-primary);
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--ease-editorial);
+}
+
+.btn-wood:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn-wood:disabled {
+    background-color: #C7BAAA;
+    border-color: #C7BAAA;
+    color: #FCF9F2;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: var(--color-bg-card);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-strong);
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+.btn-forest {
+    background-color: var(--color-accent-forest);
+    color: #FCF9F2;
+    border: 1px solid var(--color-accent-forest);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-forest:hover:not(:disabled) {
+    background-color: #485D4E;
+    border-color: #485D4E;
+}
+
+/* 表單控制項 */
+.notebook-input {
+    background-color: var(--color-bg-paper);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.notebook-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.notebook-input:focus {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(140, 106, 74, 0.16);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-primary);
+}
+
+.qual-option {
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.qual-option:hover {
+    border-color: var(--color-primary-border);
+    background-color: var(--color-bg-paper);
+}
+
+.qual-option:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+}
+
+/* 表格樣式（淺卡其分隔線與柔和 Hover） */
+.earth-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-bg-card);
+}
+
+.earth-table thead tr {
+    background-color: var(--color-bg-subtle);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.earth-table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.14s ease;
+}
+
+.earth-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.earth-table tbody tr:hover {
+    background-color: var(--color-bg-paper);
+}
+
+/* 彈窗遮罩與視窗 */
+.earth-modal-backdrop {
+    background-color: rgba(59, 49, 43, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.earth-modal-sheet {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-dialog);
+}
+
+/* 頁籤切換微動效 */
 .fade-in {
-    animation: fadeIn 0.18s var(--ease-out-expo);
+    animation: fadeIn 0.2s var(--ease-editorial);
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(3px);
+        transform: translateY(4px);
     }
     to {
         opacity: 1;
@@ -134,20 +356,7 @@ a {
     }
 }
 
-.card-hover {
-    transition: transform 0.16s var(--ease-out-expo), box-shadow 0.16s var(--ease-out-expo), border-color 0.16s ease;
-}
-
-.card-hover:hover {
-    border-color: #b9c8d8 !important;
-    box-shadow: var(--shadow-card-hover);
-}
-
-.qual-option:has(input:checked) {
-    border-color: var(--brand-primary) !important;
-    background-color: var(--brand-soft) !important;
-}
-
+/* 可折疊區塊箭頭 */
 summary::-webkit-details-marker {
     display: none;
 }
@@ -157,28 +366,46 @@ details[open] .details-chevron {
 }
 
 .details-chevron {
-    transition: transform 0.18s var(--ease-out-expo);
+    transition: transform 0.18s var(--ease-editorial);
 }
 
-/* 手機底部極簡導覽列 */
+/* =====================================================================
+ * 4. 導覽列與行動版底部導覽
+ * ===================================================================== */
+.nav-tab {
+    color: var(--color-text-muted-soft);
+}
+
+.nav-tab:hover {
+    color: var(--color-text-primary);
+}
+
+.nav-tab.active-desktop-tab {
+    background-color: var(--color-bg-card);
+    color: var(--color-primary-hover);
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(59, 49, 43, 0.08);
+}
+
 .mobile-bottom-nav {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(252, 249, 242, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border-hairline);
-    box-shadow: 0 -2px 12px -6px rgba(26, 29, 31, 0.08);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -2px 14px -6px rgba(59, 49, 43, 0.10);
     padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
 }
 
 .m-bottom-tab {
     position: relative;
-    color: var(--ink-muted);
+    color: var(--color-text-secondary);
     min-height: 46px;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .m-bottom-tab.active-mobile-tab {
-    color: var(--brand-primary);
+    color: var(--color-primary-hover);
+    background-color: var(--color-primary-soft);
     font-weight: 700;
 }
 
@@ -186,13 +413,16 @@ details[open] .details-chevron {
     content: "";
     position: absolute;
     top: 0;
-    left: 28%;
-    right: 28%;
-    height: 2px;
+    left: 26%;
+    right: 26%;
+    height: 2.5px;
     border-radius: 9999px;
-    background-color: var(--brand-primary);
+    background-color: var(--color-primary);
 }
 
+/* =====================================================================
+ * 5. 捲軸與無障礙減動
+ * ===================================================================== */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -212,12 +442,12 @@ details[open] .details-chevron {
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-    background: #d4d4ce;
+    background: var(--color-border-strong);
     border-radius: 9999px;
 }
 
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-    background: #a9adaf;
+    background: var(--color-text-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
