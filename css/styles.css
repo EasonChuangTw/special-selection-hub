@@ -79,20 +79,20 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* 第一層背景疊層：細緻紙張纖維顆粒（inline SVG feTurbulence，透明度 0.04） */
+/* 第一層背景疊層：極細微紙張纖維顆粒（inline SVG feTurbulence，透明度 0.032） */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.032;
     mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.21  0 0 0 0 0.15  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.12  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
     background-size: 240px 240px;
 }
 
-/* 第二層背景疊層：復古筆記紙真實立體微皺摺與自然摺痕（3D 光照紙面起伏 + 柔和斜向折脊與微光，無污漬、不影響卡片閱讀） */
+/* 第二層背景疊層：極淡微黑陰影紙張摺痕與柔和紙面起伏（乾淨克制、不干擾任何版面閱讀） */
 body::after {
     content: "";
     position: fixed;
@@ -100,12 +100,15 @@ body::after {
     z-index: 0;
     pointer-events: none;
     background-image:
-        /* 1. 細緻自然紙面摺痕（斜向微影＋相鄰微亮折脊，肉眼清晰可見但不生硬） */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='foldSoft' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cfilter id='foldCore' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cfilter id='paperRelief'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.012' numOctaves='3' seed='11' result='noise'/%3E%3CfeDiffuseLighting in='noise' surfaceScale='3.6' lighting-color='%23FFFDF7' result='lit'%3E%3CfeDistantLight azimuth='132' elevation='60'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.98 0 0 0 0  0 0.96 0 0 0  0 0 0.91 0 0  0 0 0 0.34 0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1440' height='900' filter='url(%23paperRelief)'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M -40 245 Q 340 218, 690 362 T 1480 430' stroke='%238C6A4A' stroke-opacity='0.14' stroke-width='14' filter='url(%23foldSoft)'/%3E%3Cpath d='M -40 242 Q 340 215, 690 359 T 1480 427' stroke='%23735438' stroke-opacity='0.11' stroke-width='2.2' filter='url(%23foldCore)'/%3E%3Cpath d='M -40 247 Q 340 220, 690 364 T 1480 432' stroke='%23FFFDF8' stroke-opacity='0.82' stroke-width='2.6' filter='url(%23foldCore)'/%3E%3Cpath d='M 210 -30 Q 295 270, 240 540 T 310 940' stroke='%238C6A4A' stroke-opacity='0.11' stroke-width='12' filter='url(%23foldSoft)'/%3E%3Cpath d='M 208 -30 Q 293 270, 238 540 T 308 940' stroke='%23735438' stroke-opacity='0.09' stroke-width='1.8' filter='url(%23foldCore)'/%3E%3Cpath d='M 213 -30 Q 298 270, 243 540 T 313 940' stroke='%23FFFDF8' stroke-opacity='0.76' stroke-width='2.2' filter='url(%23foldCore)'/%3E%3Cpath d='M 1180 -30 Q 1085 260, 1145 560 T 1060 940' stroke='%238C6A4A' stroke-opacity='0.12' stroke-width='12' filter='url(%23foldSoft)'/%3E%3Cpath d='M 1178 -30 Q 1083 260, 1143 560 T 1058 940' stroke='%23735438' stroke-opacity='0.095' stroke-width='1.8' filter='url(%23foldCore)'/%3E%3Cpath d='M 1183 -30 Q 1088 260, 1148 560 T 1063 940' stroke='%23FFFDF8' stroke-opacity='0.78' stroke-width='2.2' filter='url(%23foldCore)'/%3E%3Cpath d='M -40 710 Q 430 640, 880 725 T 1480 655' stroke='%238C6A4A' stroke-opacity='0.12' stroke-width='13' filter='url(%23foldSoft)'/%3E%3Cpath d='M -40 708 Q 430 638, 880 723 T 1480 653' stroke='%23735438' stroke-opacity='0.095' stroke-width='2' filter='url(%23foldCore)'/%3E%3Cpath d='M -40 713 Q 430 643, 880 728 T 1480 658' stroke='%23FFFDF8' stroke-opacity='0.78' stroke-width='2.4' filter='url(%23foldCore)'/%3E%3Cpath d='M 420 -20 Q 670 190, 960 280 T 1470 520' stroke='%238C6A4A' stroke-opacity='0.085' stroke-width='10' filter='url(%23foldSoft)'/%3E%3Cpath d='M 423 -18 Q 673 192, 963 282 T 1473 522' stroke='%23FFFDF8' stroke-opacity='0.65' stroke-width='1.8' filter='url(%23foldCore)'/%3E%3C/g%3E%3C/svg%3E"),
-        /* 2. 自然桌面微光與溫潤邊緣景深 */
-        radial-gradient(ellipse 68% 48% at 15% 15%, rgba(255, 253, 248, 0.65) 0%, transparent 64%),
-        radial-gradient(ellipse 58% 48% at 88% 82%, rgba(140, 106, 74, 0.085) 0%, transparent 60%);
-    background-size: 100% 100%, 100% 100%, 100% 100%;
+        /* 1. 淡淡的紙張平整摺痕陰影（僅細微柔和深灰微影，無生硬線條） */
+        linear-gradient(124deg, transparent 27%, rgba(28, 25, 23, 0.022) 28.4%, rgba(28, 25, 23, 0.048) 29%, rgba(255, 254, 250, 0.24) 29.4%, transparent 31.2%),
+        linear-gradient(232deg, transparent 64%, rgba(28, 25, 23, 0.018) 65.5%, rgba(28, 25, 23, 0.042) 66.1%, rgba(255, 254, 250, 0.2) 66.5%, transparent 68.5%),
+        linear-gradient(176deg, transparent 48.5%, rgba(28, 25, 23, 0.016) 49.4%, rgba(28, 25, 23, 0.036) 50%, rgba(255, 254, 250, 0.18) 50.4%, transparent 52%),
+        /* 2. 極細微自然紙面微皺起伏（低對比中性灰陰影，不泛黃、不髒亂） */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cfilter id='softCrease'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.009' numOctaves='3' seed='5' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='1.6' lighting-color='%23FFFFFF' result='l'%3E%3CfeDistantLight azimuth='135' elevation='68'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.62  0 0.35 0 0 0.62  0 0 0.35 0 0.62  0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='1200' height='800' filter='url(%23softCrease)'/%3E%3C/svg%3E"),
+        /* 3. 極淡柔和邊角紙面景深 */
+        radial-gradient(ellipse 75% 60% at 50% 45%, transparent 58%, rgba(28, 25, 23, 0.032) 100%);
+    background-size: 100% 100%;
     background-repeat: no-repeat;
 }
 
