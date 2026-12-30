@@ -68,59 +68,59 @@
         </div>
     </div>
 
-    <!-- 主導覽列（淺燕麥紙面毛玻璃，Logo 與完整站名跨裝置絕不截斷成 ...） -->
+    <!-- 主導覽列（淺燕麥紙面毛玻璃，大器圓徽章 Logo 與完整站名跨裝置絕不截斷成 ...） -->
     <header class="bg-[#FCF9F2]/95 backdrop-blur-md border-b border-[#E3DAC9] sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center min-h-16 py-2.5 gap-2 sm:gap-3">
-                <a href="#top" onclick="event.preventDefault(); switchTab('brochures');" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full shrink-0 overflow-hidden bg-[#F5EFE4] border border-[#E3DAC9] flex items-center justify-center p-0.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center min-h-[74px] sm:min-h-[82px] py-3 sm:py-3.5 gap-2.5 sm:gap-4">
+                <a href="#top" onclick="event.preventDefault(); switchTab('brochures');" class="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group">
+                    <div class="w-11 h-11 sm:w-[52px] sm:h-[52px] lg:w-14 lg:h-14 rounded-full shrink-0 overflow-hidden bg-[#F5EFE4] border border-[#E3DAC9] shadow-sm flex items-center justify-center p-1 transition-transform duration-200 group-hover:scale-[1.03]">
                         <img src="./logo.png" alt="特殊選才資訊與交叉查榜平台 Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <h1 class="text-[14px] sm:text-base font-bold text-[#3B312B] leading-tight whitespace-nowrap">
+                        <h1 class="text-[14.5px] sm:text-[18px] lg:text-[20px] font-bold text-[#3B312B] leading-tight whitespace-nowrap tracking-[0.015em]">
                             特殊選才資訊與交叉查榜平台
                         </h1>
-                        <p class="text-[11px] text-[#786B61] font-normal hidden 2xl:block whitespace-nowrap">
+                        <p class="text-xs text-[#786B61] font-normal hidden xl:block whitespace-nowrap mt-0.5">
                             Special Selection Hub · 官方簡章・資格比對・志願整理・查榜
                         </p>
                     </div>
                 </a>
 
                 <!-- 桌面版分頁導覽（沉穩單色細線圖示） -->
-                <nav aria-label="主導覽列" class="hidden lg:flex items-center bg-[#F2ECE0] p-1 rounded-xl border border-[#E3DAC9] gap-0.5 shrink-0">
-                    <button onclick="switchTab('brochures')" id="nav-brochures" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
-                        <i class="ph ph-book-open-text text-[15px]"></i> 歷年簡章
+                <nav aria-label="主導覽列" class="hidden lg:flex items-center bg-[#F2ECE0] p-1.5 rounded-2xl border border-[#E3DAC9] gap-1 shrink-0">
+                    <button onclick="switchTab('brochures')" id="nav-brochures" class="nav-tab whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition flex items-center gap-1.5">
+                        <i class="ph ph-book-open-text text-[17px]"></i> 歷年簡章
                     </button>
-                    <button onclick="switchTab('matcher')" id="nav-matcher" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
-                        <i class="ph ph-checks text-[15px]"></i> 資格比對
+                    <button onclick="switchTab('matcher')" id="nav-matcher" class="nav-tab whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition flex items-center gap-1.5">
+                        <i class="ph ph-checks text-[17px]"></i> 資格比對
                     </button>
-                    <button onclick="switchTab('planner')" id="nav-planner" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
-                        <i class="ph ph-bookmark-simple text-[15px]"></i> 志願與備審
+                    <button onclick="switchTab('planner')" id="nav-planner" class="nav-tab whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition flex items-center gap-1.5">
+                        <i class="ph ph-bookmark-simple text-[17px]"></i> 志願與備審
                         <span id="planner-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-[#8C6A4A] text-[#FCF9F2] font-semibold tabular-nums">0</span>
                     </button>
-                    <button onclick="switchTab('insights')" id="nav-insights" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
-                        <i class="ph ph-chart-bar text-[15px]"></i> 趨勢與經驗
+                    <button onclick="switchTab('insights')" id="nav-insights" class="nav-tab whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition flex items-center gap-1.5">
+                        <i class="ph ph-chart-bar text-[17px]"></i> 趨勢與經驗
                     </button>
-                    <button onclick="switchTab('cross')" id="nav-cross" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
-                        <i class="ph ph-git-branch text-[15px]"></i> 交叉查榜
+                    <button onclick="switchTab('cross')" id="nav-cross" class="nav-tab whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition flex items-center gap-1.5">
+                        <i class="ph ph-git-branch text-[17px]"></i> 交叉查榜
                     </button>
-                    <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab hidden whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition items-center gap-1.5">
-                        <i class="ph ph-shield-check text-[15px]"></i> 審核後台
+                    <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab hidden whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-[14px] xl:text-[15px] font-medium transition items-center gap-1.5">
+                        <i class="ph ph-shield-check text-[17px]"></i> 審核後台
                         <span id="admin-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-[#7A561E] text-[#FCF9F2] font-semibold tabular-nums">0</span>
                     </button>
                 </nav>
 
                 <!-- 右側帳號與手機後台快捷區（管理員按鈕預設隱藏，僅登入為 admin 後顯示） -->
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="switchTab('admin')" id="m-nav-admin" title="管理員審核後台" aria-label="開啟管理員審核後台" class="hidden w-8 h-8 rounded-lg bg-[#F2ECE0] hover:bg-[#E3DAC9] text-[#554840] border border-[#E3DAC9] transition items-center justify-center shrink-0">
-                        <i class="ph ph-shield-check text-base"></i>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="switchTab('admin')" id="m-nav-admin" title="管理員審核後台" aria-label="開啟管理員審核後台" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F2ECE0] hover:bg-[#E3DAC9] text-[#554840] border border-[#E3DAC9] transition items-center justify-center shrink-0">
+                        <i class="ph ph-shield-check text-lg"></i>
                     </button>
-                    <div id="user-status-badge" class="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F2ECE0] text-[#554840] border border-[#E3DAC9] whitespace-nowrap">
+                    <div id="user-status-badge" class="hidden 2xl:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F2ECE0] text-[#554840] border border-[#E3DAC9] whitespace-nowrap">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#786B61]"></span>
                         <span>訪客模式</span>
                     </div>
-                    <button onclick="openAuthModal()" id="auth-action-btn" class="btn-wood px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1 whitespace-nowrap shrink-0">
-                        <i class="ph ph-user-circle text-base"></i>
+                    <button onclick="openAuthModal()" id="auth-action-btn" class="btn-wood px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[13px] sm:text-[14px] font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                        <i class="ph ph-user-circle text-lg"></i>
                         <span class="sm:hidden">登入</span>
                         <span class="hidden sm:inline">登入 / 註冊</span>
                     </button>
