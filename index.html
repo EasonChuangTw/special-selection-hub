@@ -102,15 +102,15 @@
                     <button onclick="switchTab('cross')" id="nav-cross" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
                         <i class="ph ph-git-branch text-[15px]"></i> 交叉查榜
                     </button>
-                    <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1.5">
+                    <button onclick="switchTab('admin')" id="nav-admin" class="nav-tab hidden whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition items-center gap-1.5">
                         <i class="ph ph-shield-check text-[15px]"></i> 審核後台
                         <span id="admin-badge" class="hidden ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-[#7A561E] text-[#FCF9F2] font-semibold tabular-nums">0</span>
                     </button>
                 </nav>
 
-                <!-- 右側帳號與手機後台快捷區 -->
+                <!-- 右側帳號與手機後台快捷區（管理員按鈕預設隱藏，僅登入為 admin 後顯示） -->
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="switchTab('admin')" id="m-nav-admin" title="管理員審核後台" aria-label="開啟管理員審核後台" class="lg:hidden w-8 h-8 rounded-lg bg-[#F2ECE0] hover:bg-[#E3DAC9] text-[#554840] border border-[#E3DAC9] transition flex items-center justify-center shrink-0">
+                    <button onclick="switchTab('admin')" id="m-nav-admin" title="管理員審核後台" aria-label="開啟管理員審核後台" class="hidden w-8 h-8 rounded-lg bg-[#F2ECE0] hover:bg-[#E3DAC9] text-[#554840] border border-[#E3DAC9] transition items-center justify-center shrink-0">
                         <i class="ph ph-shield-check text-base"></i>
                     </button>
                     <div id="user-status-badge" class="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F2ECE0] text-[#554840] border border-[#E3DAC9] whitespace-nowrap">
