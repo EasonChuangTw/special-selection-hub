@@ -107,13 +107,13 @@ function downloadCsvTemplate() {
 function handleCsvDragOver(event) {
     event.preventDefault();
     const zone = document.getElementById("csv-dropzone");
-    if (zone) zone.classList.add("border-indigo-500", "bg-indigo-50/60");
+    if (zone) zone.classList.add("border-[#8C6A4A]", "bg-[#F3EBE0]");
 }
 
 function handleCsvDragLeave(event) {
     event.preventDefault();
     const zone = document.getElementById("csv-dropzone");
-    if (zone) zone.classList.remove("border-indigo-500", "bg-indigo-50/60");
+    if (zone) zone.classList.remove("border-[#8C6A4A]", "bg-[#F3EBE0]");
 }
 
 function handleCsvDrop(event) {
@@ -286,21 +286,21 @@ function renderCsvImportPreview() {
     previewBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
             <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">有效 ${csvImporterState.validPayloads.length} 筆</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#EBF1EC] text-[#3E5343] border border-[#C5D4C8] font-semibold">有效 ${csvImporterState.validPayloads.length} 筆</span>
                 ${csvImporterState.invalidCount > 0
-                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">略過異常 ${csvImporterState.invalidCount} 筆</span>`
-                    : `<span class="text-slate-500">全部資料格式驗證通過</span>`}
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-[#F9ECE9] text-[#A24A3C] border border-[#E4C4BC] font-semibold">略過異常 ${csvImporterState.invalidCount} 筆</span>`
+                    : `<span class="text-[#786B61]">全部資料格式驗證通過</span>`}
             </div>
-            <span class="text-slate-400">預覽前 ${Math.min(20, csvImporterState.parsedRows.length)} 列</span>
+            <span class="text-[#786B61] tabular-nums">預覽前 ${Math.min(20, csvImporterState.parsedRows.length)} 列</span>
         </div>
-        <div class="max-h-52 overflow-y-auto rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs thin-scroll">
+        <div class="max-h-52 overflow-y-auto rounded-xl border border-[#E3DAC9] divide-y divide-[#E3DAC9] text-xs thin-scroll">
             ${csvImporterState.parsedRows.slice(0, 20).map(r => `
-                <div class="px-3 py-2 flex items-center justify-between gap-3 ${r.valid ? "bg-white" : "bg-rose-50/70"}">
+                <div class="px-3 py-2 flex items-center justify-between gap-3 ${r.valid ? "bg-[#FCF9F2]" : "bg-[#F9ECE9]/70"}">
                     <div class="min-w-0">
-                        <span class="font-mono text-[11px] text-slate-400 mr-1.5">L${r.line}</span>
-                        <span class="font-medium ${r.valid ? "text-slate-800" : "text-rose-800"}">${escapeHtml(r.summary)}</span>
+                        <span class="font-mono text-[11px] text-[#786B61] mr-1.5">L${r.line}</span>
+                        <span class="font-medium ${r.valid ? "text-[#3B312B]" : "text-[#A24A3C]"}">${escapeHtml(r.summary)}</span>
                     </div>
-                    <span class="shrink-0 text-[11px] ${r.valid ? "text-emerald-700" : "text-rose-700 font-semibold"}">${escapeHtml(r.extra)}</span>
+                    <span class="shrink-0 text-[11px] ${r.valid ? "text-[#3E5343]" : "text-[#A24A3C] font-semibold"}">${escapeHtml(r.extra)}</span>
                 </div>
             `).join("")}
         </div>
