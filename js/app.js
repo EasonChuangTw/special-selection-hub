@@ -330,6 +330,9 @@ async function syncCurrentUserState() {
 // 分頁與頂部帳號 UI
 // =====================================================================
 function switchTab(tabId) {
+    if (tabId === "admin" && !isAdmin()) {
+        tabId = "brochures";
+    }
     appState.currentTab = tabId;
 
     document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
@@ -1726,15 +1729,36 @@ function updateAdminAccessControl() {
     const lockGate = document.getElementById("admin-lock-gate");
     const unlocked = document.getElementById("admin-unlocked-content");
     const badge = document.getElementById("admin-badge");
+    const navAdmin = document.getElementById("nav-admin");
+    const mNavAdmin = document.getElementById("m-nav-admin");
 
     if (isAdmin()) {
+        if (navAdmin) {
+            navAdmin.classList.remove("hidden");
+            navAdmin.classList.add("flex");
+        }
+        if (mNavAdmin) {
+            mNavAdmin.classList.remove("hidden");
+            mNavAdmin.classList.add("flex", "lg:hidden");
+        }
         lockGate.classList.add("hidden");
         unlocked.classList.remove("hidden");
         badge.classList.remove("hidden");
     } else {
+        if (navAdmin) {
+            navAdmin.classList.add("hidden");
+            navAdmin.classList.remove("flex");
+        }
+        if (mNavAdmin) {
+            mNavAdmin.classList.add("hidden");
+            mNavAdmin.classList.remove("flex", "lg:hidden");
+        }
         lockGate.classList.remove("hidden");
         unlocked.classList.add("hidden");
         badge.classList.add("hidden");
+        if (appState.currentTab === "admin") {
+            switchTab("brochures");
+        }
     }
 }
 
