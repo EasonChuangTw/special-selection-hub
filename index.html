@@ -9,6 +9,8 @@
     <meta property="og:title" content="特殊選才資訊與交叉查榜平台 | Special Selection Hub">
     <meta property="og:description" content="免費查詢特殊選才歷年簡章與公開連結、智慧資格比對、志願撞期與 6 校系防呆、重要日程 .ics 匯出與學生認證查榜。">
     <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,8 +48,8 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-    <!-- 頂部極簡連線狀態微條（復古紙帶質感，單行俐落不跳行） -->
-    <div class="bg-[#EFE8DA] text-[#554840] text-xs py-1.5 px-4 border-b border-[#E3DAC9]">
+    <!-- 頂部連線狀態微條（依需求隱藏於畫面上，保留 DOM 供 app.js 狀態寫入不報錯） -->
+    <div class="hidden bg-[#EFE8DA] text-[#554840] text-xs py-1.5 px-4 border-b border-[#E3DAC9]" aria-hidden="true">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 flex-nowrap">
             <div class="flex items-center gap-2.5 min-w-0">
                 <span id="supabase-conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FCF9F2] text-[#735438] font-medium border border-[#D9C7B0] shrink-0 whitespace-nowrap">
@@ -71,8 +73,8 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center min-h-16 py-2.5 gap-2 sm:gap-3">
                 <a href="#top" onclick="event.preventDefault(); switchTab('brochures');" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 overflow-hidden bg-[#FCF9F2] border border-[#E3DAC9] flex items-center justify-center">
-                        <img src="./favicon.svg" alt="特殊選才資訊與交叉查榜平台 Logo" class="w-full h-full object-contain">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full shrink-0 overflow-hidden bg-[#F5EFE4] border border-[#E3DAC9] flex items-center justify-center p-0.5">
+                        <img src="./logo.png" alt="特殊選才資訊與交叉查榜平台 Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h1 class="text-[14px] sm:text-base font-bold text-[#3B312B] leading-tight whitespace-nowrap">
@@ -1026,7 +1028,7 @@ WHERE email = '你的登入信箱';</pre>
     <footer class="bg-[#FCF9F2] border-t border-[#E3DAC9] mt-14 py-7">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#786B61]">
             <div class="flex items-center gap-2 font-medium text-[#3B312B] font-serif">
-                <img src="./favicon.svg" alt="" class="w-5 h-5 rounded object-contain">
+                <img src="./favicon.png" alt="" class="w-6 h-6 rounded-full object-contain shrink-0">
                 <span>特殊選才資訊與交叉查榜平台 · Special Selection Hub</span>
             </div>
             <div class="text-center sm:text-right">
