@@ -240,18 +240,18 @@ function renderBookmarkGuards() {
 
     // 1. 116 學年度四技二專聯招最多 6 校系上限檢查
     const limitClass = jointCount > 6
-        ? "bg-rose-50 border-rose-300 text-rose-800"
+        ? "bg-[#F9ECE9] border-[#E4C4BC] text-[#A24A3C]"
         : jointCount >= 5
-            ? "bg-amber-50 border-amber-300 text-amber-800"
-            : "bg-slate-50 border-slate-200 text-slate-700";
-    const limitIcon = jointCount > 6 ? "ph-warning-octagon text-rose-600" : "ph-info text-indigo-600";
+            ? "bg-[#F9F0DE] border-[#E5CFA4] text-[#7A561E]"
+            : "bg-[#F7F3EB] border-[#E3DAC9] text-[#554840]";
+    const limitIcon = jointCount > 6 ? "ph-warning-octagon text-[#A24A3C]" : "ph-info text-[#8C6A4A]";
     const limitMsg = jointCount > 6
         ? `<strong>已超過 116 學年度聯招上限！</strong>目前收藏 ${jointCount} 個四技二專聯招校系（新規每人至多選報 6 校系），請先精簡志願。`
         : `116 學年度四技二專聯招志願額度：<strong>${jointCount} / 6 校系</strong>${totalFee > 0 ? ` · 預估報名費總計 <strong>NT$${totalFee.toLocaleString()}</strong>` : ""}`;
 
     alerts.push(`
-        <div class="px-4 py-3 rounded-2xl border text-xs flex items-center gap-2.5 ${limitClass}">
-            <i class="ph-fill ${limitIcon} text-base shrink-0"></i>
+        <div class="px-4 py-3 rounded-xl border text-xs flex items-center gap-2.5 ${limitClass}">
+            <i class="ph ${limitIcon} text-base shrink-0"></i>
             <span>${limitMsg}</span>
         </div>
     `);
@@ -260,8 +260,8 @@ function renderBookmarkGuards() {
     if (conflicts.length > 0) {
         conflicts.forEach(c => {
             alerts.push(`
-                <div class="px-4 py-3 rounded-2xl border bg-rose-50 border-rose-300 text-rose-800 text-xs flex items-start gap-2.5">
-                    <i class="ph-fill ph-calendar-x text-rose-600 text-base mt-0.5 shrink-0"></i>
+                <div class="px-4 py-3 rounded-xl border bg-[#F9ECE9] border-[#E4C4BC] text-[#A24A3C] text-xs flex items-start gap-2.5">
+                    <i class="ph ph-calendar-x text-[#A24A3C] text-base mt-0.5 shrink-0"></i>
                     <span>
                         <strong>面試日期撞期警示（${escapeHtml(c.date)}）：</strong>
                         ${c.schools.map(s => escapeHtml(s)).join("、")} 排在同一天，請確認甄試時段是否衝突！
@@ -312,21 +312,21 @@ function getCountdownInfo(startStr, endStr) {
 
     if (today > end) {
         const passed = Math.round((today - end) / msPerDay);
-        return { state: "past", label: `已結束 ${passed} 天`, badgeClass: "bg-slate-100 text-slate-500 border-slate-200" };
+        return { state: "past", label: `已結束 ${passed} 天`, badgeClass: "bg-[#F2ECE0] text-[#786B61] border-[#E3DAC9]" };
     }
     if (today >= start && today <= end) {
         const left = Math.round((end - today) / msPerDay);
         return {
             state: "active",
             label: left === 0 ? "今日截止！" : `進行中・剩 ${left} 天`,
-            badgeClass: "bg-rose-100 text-rose-700 border-rose-200"
+            badgeClass: "bg-[#F9ECE9] text-[#A24A3C] border-[#E4C4BC]"
         };
     }
     const diff = Math.round((start - today) / msPerDay);
     return {
         state: "upcoming",
         label: `倒數 ${diff} 天`,
-        badgeClass: diff <= 14 ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-indigo-50 text-indigo-700 border-indigo-200"
+        badgeClass: diff <= 14 ? "bg-[#F9F0DE] text-[#7A561E] border-[#E5CFA4]" : "bg-[#EBF1EC] text-[#3E5343] border-[#C5D4C8]"
     };
 }
 
@@ -452,18 +452,18 @@ function renderScheduleSection() {
                 <div class="flex items-start sm:items-center gap-2.5 min-w-0">
                     <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold border shrink-0 whitespace-nowrap ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
                     <div class="min-w-0">
-                        <div class="text-xs sm:text-sm font-semibold text-[#1a1d1f] leading-snug">${escapeHtml(nextEvent.title)}</div>
-                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[#646b72] tabular-nums mt-0.5">
+                        <div class="text-xs sm:text-sm font-semibold text-[#3B312B] leading-snug">${escapeHtml(nextEvent.title)}</div>
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[#786B61] tabular-nums mt-0.5">
                             <span class="whitespace-nowrap">${escapeHtml(nextEvent.date)}${nextEvent.endDate ? ` ～ ${escapeHtml(nextEvent.endDate)}` : ""}</span>
-                            <span class="whitespace-nowrap text-[#4a5056]">${escapeHtml(nextEvent.source)}</span>
+                            <span class="whitespace-nowrap text-[#554840]">${escapeHtml(nextEvent.source)}</span>
                         </div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
-                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#eff4f8] hover:bg-[#e3ecf4] text-[#1e3a5f] border border-[#d3e0ec] text-xs font-medium transition whitespace-nowrap text-center">
+                    <button onclick="exportSingleScheduleIcs('${escapeHtml(nextEvent.id)}')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#EBF1EC] hover:bg-[#DCE7DF] text-[#3E5343] border border-[#C5D4C8] text-xs font-medium transition whitespace-nowrap text-center">
                         加入行事曆 (.ics)
                     </button>
-                    <button onclick="switchTab('planner')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#f2f2ee] hover:bg-[#e5e5e0] text-[#4a5056] text-xs font-medium transition whitespace-nowrap text-center">
+                    <button onclick="switchTab('planner')" class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#F2ECE0] hover:bg-[#E9DEC9] text-[#554840] border border-[#E3DAC9] text-xs font-medium transition whitespace-nowrap text-center">
                         管理全部日程
                     </button>
                 </div>
@@ -476,22 +476,22 @@ function renderScheduleSection() {
         const cd = getCountdownInfo(ev.date, ev.endDate);
         const dateRange = ev.endDate ? `${ev.date} ～ ${ev.endDate}` : ev.date;
         return `
-            <div class="p-4 rounded-2xl border ${cd.state === "past" ? "bg-slate-50/70 border-slate-200/80 opacity-80" : "bg-white border-slate-200 hover:border-sky-300"} flex flex-col justify-between gap-2.5 transition">
+            <div class="p-4 rounded-xl border ${cd.state === "past" ? "bg-[#F7F3EB]/80 border-[#E3DAC9] opacity-85" : "bg-[#FCF9F2] border-[#E3DAC9] hover:border-[#D9C7B0]"} flex flex-col justify-between gap-2.5 transition">
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
-                        <span class="text-[11px] font-medium px-2 py-0.5 rounded ${ev.official ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}">${escapeHtml(ev.source)}</span>
+                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${cd.badgeClass}">${escapeHtml(cd.label)}</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded ${ev.official ? "bg-[#EBF1EC] text-[#3E5343] border border-[#C5D4C8]" : "bg-[#F2ECE0] text-[#554840]"}">${escapeHtml(ev.source)}</span>
                     </div>
-                    <div class="font-bold text-sm text-slate-900">${escapeHtml(ev.title)}</div>
-                    <div class="text-xs font-mono text-indigo-700 font-semibold">${escapeHtml(dateRange)}</div>
-                    ${ev.note ? `<p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(ev.note)}</p>` : ""}
+                    <div class="font-bold text-sm text-[#3B312B] font-serif">${escapeHtml(ev.title)}</div>
+                    <div class="text-xs font-mono text-[#735438] font-semibold tabular-nums">${escapeHtml(dateRange)}</div>
+                    ${ev.note ? `<p class="text-xs text-[#786B61] leading-relaxed">${escapeHtml(ev.note)}</p>` : ""}
                 </div>
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <button onclick="exportSingleScheduleIcs('${escapeHtml(ev.id)}')" class="text-xs font-semibold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1">
-                        <i class="ph-bold ph-calendar-plus"></i> 下載 .ics
+                <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#E3DAC9]">
+                    <button onclick="exportSingleScheduleIcs('${escapeHtml(ev.id)}')" class="text-xs font-semibold text-[#3E5343] hover:underline inline-flex items-center gap-1">
+                        <i class="ph ph-calendar-plus"></i> 下載 .ics
                     </button>
                     ${!ev.official && !ev.fromBookmark ? `
-                        <button onclick="deleteCustomScheduleEvent('${escapeHtml(ev.id)}')" class="text-xs text-slate-400 hover:text-rose-600 inline-flex items-center gap-1">
+                        <button onclick="deleteCustomScheduleEvent('${escapeHtml(ev.id)}')" class="text-xs text-[#786B61] hover:text-[#A24A3C] inline-flex items-center gap-1">
                             <i class="ph ph-trash"></i> 刪除
                         </button>
                     ` : ""}
@@ -573,58 +573,58 @@ function renderBookmarkCompareTable() {
         compareBox.innerHTML = `
             <div class="space-y-2.5 pt-2">
                 <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                        <i class="ph-fill ph-columns text-indigo-600"></i> 目標校系並排比較表（顯示前 ${items.length} 個志願）
+                    <h4 class="text-sm font-bold text-[#3B312B] flex items-center gap-1.5">
+                        <i class="ph ph-columns text-[#8C6A4A]"></i> 目標校系並排比較表（顯示前 ${items.length} 個志願）
                     </h4>
-                    <span class="text-[11px] text-slate-400">左右滑動可檢視完整欄位</span>
+                    <span class="text-[11px] text-[#786B61]">左右滑動可檢視完整欄位</span>
                 </div>
-                <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                    <table class="w-full text-left border-collapse text-xs">
+                <div class="overflow-x-auto rounded-xl border border-[#E3DAC9]">
+                    <table class="earth-table text-left text-xs">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200">
-                                <th class="py-3 px-4 font-bold text-slate-500 w-28">比較項目</th>
+                            <tr>
+                                <th class="py-3 px-4 font-semibold text-[#554840] w-28">比較項目</th>
                                 ${items.map(b => `
-                                    <th class="py-3 px-4 font-bold text-slate-900 min-w-[180px]">
+                                    <th class="py-3 px-4 font-bold text-[#3B312B] min-w-[180px] font-serif">
                                         ${escapeHtml(b.school_name)}<br>
-                                        <span class="text-indigo-600 font-semibold">${escapeHtml(b.department_name)}</span>
+                                        <span class="text-[#735438] font-semibold font-sans">${escapeHtml(b.department_name)}</span>
                                     </th>
                                 `).join("")}
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 bg-white">
+                        <tbody>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">資料標記</td>
-                                ${items.map(b => `<td class="py-3 px-4">${b.is_demo ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">模擬樣本（非官方）</span>' : b.is_official ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">已核實官方</span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600">未核實</span>'}</td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">資料標記</td>
+                                ${items.map(b => `<td class="py-3 px-4">${b.is_demo ? '<span class="px-2 py-0.5 rounded bg-[#F9F0DE] text-[#7A561E] border border-[#E5CFA4] font-semibold">模擬樣本（非官方）</span>' : b.is_official ? '<span class="px-2 py-0.5 rounded bg-[#EBF1EC] text-[#3E5343] border border-[#C5D4C8] font-semibold">已核實官方</span>' : '<span class="px-2 py-0.5 rounded bg-[#F2ECE0] text-[#554840]">未核實</span>'}</td>`).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">學年度 / 管道</td>
-                                ${items.map(b => `<td class="py-3 px-4 text-slate-700">${escapeHtml(b.academic_year)} 學年度<br><span class="text-slate-500">${escapeHtml(b.channel)}</span></td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">學年度 / 管道</td>
+                                ${items.map(b => `<td class="py-3 px-4 text-[#3B312B]">${escapeHtml(b.academic_year)} 學年度<br><span class="text-[#786B61]">${escapeHtml(b.channel)}</span></td>`).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">招生名額</td>
-                                ${items.map(b => `<td class="py-3 px-4 font-bold text-indigo-700">${escapeHtml(b.quota)} 名</td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">招生名額</td>
+                                ${items.map(b => `<td class="py-3 px-4 font-bold text-[#735438] tabular-nums">${escapeHtml(b.quota)} 名</td>`).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">面試日期 / 費用</td>
-                                ${items.map(b => `<td class="py-3 px-4 text-slate-700">${b.interview_date ? `<span class="font-mono font-semibold text-indigo-700">${escapeHtml(b.interview_date)}</span>` : '<span class="text-slate-400">未填</span>'}${Number(b.fee) > 0 ? `<br><span class="text-slate-500">NT$${Number(b.fee).toLocaleString()}</span>` : ""}</td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">面試日期 / 費用</td>
+                                ${items.map(b => `<td class="py-3 px-4 text-[#3B312B]">${b.interview_date ? `<span class="font-mono font-semibold text-[#735438]">${escapeHtml(b.interview_date)}</span>` : '<span class="text-[#786B61]">未填</span>'}${Number(b.fee) > 0 ? `<br><span class="text-[#786B61]">NT$${Number(b.fee).toLocaleString()}</span>` : ""}</td>`).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">甄審標準</td>
-                                ${items.map(b => `<td class="py-3 px-4 text-slate-700 leading-relaxed">${escapeHtml(b.min_standard || "未填寫")}</td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">甄審標準</td>
+                                ${items.map(b => `<td class="py-3 px-4 text-[#554840] leading-relaxed">${escapeHtml(b.min_standard || "未填寫")}</td>`).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">採計資格</td>
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">採計資格</td>
                                 ${items.map(b => `
                                     <td class="py-3 px-4">
                                         <div class="flex flex-wrap gap-1">
-                                            ${(b.qualification_tags || []).map(t => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(t)}</span>`).join("")}
+                                            ${(b.qualification_tags || []).map(t => `<span class="px-2 py-0.5 rounded bg-[#F7F3EB] border border-[#E3DAC9] text-[#554840]">${escapeHtml(t)}</span>`).join("")}
                                         </div>
                                     </td>
                                 `).join("")}
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-slate-500 bg-slate-50/50">個人備忘</td>
-                                ${items.map(b => `<td class="py-3 px-4 text-slate-600">${escapeHtml(b.personal_note || "—")}</td>`).join("")}
+                                <td class="py-3 px-4 font-semibold text-[#554840] bg-[#F7F3EB]/70">個人備忘</td>
+                                ${items.map(b => `<td class="py-3 px-4 text-[#554840]">${escapeHtml(b.personal_note || "—")}</td>`).join("")}
                             </tr>
                         </tbody>
                     </table>
@@ -647,17 +647,17 @@ function renderBookmarksSection() {
 
     if (plannerState.bookmarks.length === 0) {
         container.innerHTML = `
-            <div class="p-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 text-center space-y-3">
-                <i class="ph-duotone ph-star text-4xl text-amber-400"></i>
-                <div class="font-bold text-slate-800 text-sm">尚未收藏任何目標校系</div>
-                <p class="text-xs text-slate-500 max-w-md mx-auto">
-                    在「歷年簡章查詢」或「智慧資格比對」點擊校系卡片上的「加入志願 ★」，即可在此管理、檢查 6 校系上限、偵測面試撞期並並排比較。
+            <div class="p-8 rounded-xl border border-dashed border-[#D3C5AE] bg-[#F7F3EB]/70 text-center space-y-3">
+                <i class="ph ph-bookmark-simple text-4xl text-[#8C6A4A]"></i>
+                <div class="font-bold text-[#3B312B] text-sm font-serif">尚未收藏任何目標校系</div>
+                <p class="text-xs text-[#786B61] max-w-md mx-auto leading-relaxed">
+                    在「歷年簡章查詢」或「智慧資格比對」點擊校系卡片上的「加入志願」，即可在此管理、檢查 6 校系上限、偵測面試撞期並並排比較。
                 </p>
                 <div class="flex items-center justify-center gap-2 pt-1">
-                    <button onclick="switchTab('brochures')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                    <button onclick="switchTab('brochures')" class="btn-wood px-3.5 py-2 rounded-lg text-xs font-medium">
                         前往瀏覽簡章
                     </button>
-                    <button onclick="switchTab('matcher')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+                    <button onclick="switchTab('matcher')" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-medium">
                         前往資格比對
                     </button>
                 </div>
@@ -668,49 +668,49 @@ function renderBookmarksSection() {
     }
 
     container.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             ${plannerState.bookmarks.map(item => `
-                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between gap-3">
+                <div class="p-4 rounded-xl bg-[#F7F3EB] border border-[#E3DAC9] flex flex-col justify-between gap-3">
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${item.is_demo ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-700"}">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${item.is_demo ? "bg-[#F9F0DE] text-[#7A561E] border border-[#E5CFA4]" : "bg-[#F3EBE0] text-[#735438] border border-[#D9C7B0]"}">
                                 ${item.is_demo ? "模擬樣本 · " : ""}${escapeHtml(item.academic_year)} 學年度
                             </span>
-                            <button onclick="toggleBookmarkById('${escapeHtml(item.id)}')" title="移除收藏" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition">
-                                <i class="ph-bold ph-trash text-sm"></i>
+                            <button onclick="toggleBookmarkById('${escapeHtml(item.id)}')" title="移除收藏" aria-label="移除收藏" class="text-[#786B61] hover:text-[#A24A3C] p-1 rounded-lg transition">
+                                <i class="ph ph-trash text-sm"></i>
                             </button>
                         </div>
-                        <div class="font-bold text-slate-900 text-sm">
-                            ${escapeHtml(item.school_name)} <span class="text-indigo-600">${escapeHtml(item.department_name)}</span>
+                        <div class="font-bold text-[#3B312B] text-sm font-serif">
+                            ${escapeHtml(item.school_name)} <span class="text-[#735438]">${escapeHtml(item.department_name)}</span>
                         </div>
-                        <div class="text-xs text-slate-500">${escapeHtml(item.channel)} · 名額 ${escapeHtml(item.quota)} 名</div>
+                        <div class="text-xs text-[#786B61]">${escapeHtml(item.channel)} · 名額 ${escapeHtml(item.quota)} 名</div>
                     </div>
 
                     <div class="flex flex-wrap gap-1">
                         ${(item.qualification_tags || []).slice(0, 3).map(t => `
-                            <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] text-slate-600">${escapeHtml(t)}</span>
+                            <span class="px-2 py-0.5 rounded bg-[#FCF9F2] border border-[#E3DAC9] text-[11px] text-[#554840]">${escapeHtml(t)}</span>
                         `).join("")}
                     </div>
 
                     <!-- 面試日期（撞期偵測）、報名費與個人備忘 -->
-                    <div class="pt-2.5 border-t border-slate-200/70 space-y-2 text-[11px]">
+                    <div class="pt-2.5 border-t border-[#E3DAC9] space-y-2 text-[11px]">
                         <div class="grid grid-cols-2 gap-2">
                             <label class="block">
-                                <span class="text-slate-500 font-medium">面試日期（撞期檢查）</span>
+                                <span class="text-[#786B61] font-medium">面試日期（撞期檢查）</span>
                                 <input type="date" value="${escapeHtml(item.interview_date || "")}"
                                     onchange="updateBookmarkMeta('${escapeHtml(item.id)}', 'interview_date', this.value)"
-                                    class="mt-0.5 w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                                    class="notebook-input mt-0.5 w-full px-2 py-1 rounded-lg text-[11px]">
                             </label>
                             <label class="block">
-                                <span class="text-slate-500 font-medium">預估報名費 (NT$)</span>
+                                <span class="text-[#786B61] font-medium">預估報名費 (NT$)</span>
                                 <input type="number" min="0" step="50" placeholder="例：800" value="${escapeHtml(item.fee || "")}"
                                     onchange="updateBookmarkMeta('${escapeHtml(item.id)}', 'fee', this.value)"
-                                    class="mt-0.5 w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                                    class="notebook-input mt-0.5 w-full px-2 py-1 rounded-lg text-[11px]">
                             </label>
                         </div>
                         <input type="text" placeholder="個人備忘（例：推薦信已寄、GitHub 連結）" value="${escapeHtml(item.personal_note || "")}"
                             onchange="updateBookmarkMeta('${escapeHtml(item.id)}', 'personal_note', this.value)"
-                            class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                            class="notebook-input w-full px-2.5 py-1.5 rounded-lg text-[11px]">
                     </div>
                 </div>
             `).join("")}
@@ -734,17 +734,17 @@ function renderChecklistSection() {
     if (textEl) textEl.textContent = `已完成 ${done} / ${total} 項（${pct}%）`;
 
     listEl.innerHTML = plannerState.checklist.map(item => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${item.done ? "bg-emerald-50/50 border-emerald-200/80" : "bg-white border-slate-200 hover:border-indigo-300"} transition">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${item.done ? "bg-[#EBF1EC]/70 border-[#C5D4C8]" : "bg-[#FCF9F2] border-[#E3DAC9] hover:border-[#D9C7B0]"} transition">
             <label class="flex items-start gap-3 cursor-pointer flex-grow">
-                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleChecklistItem('${escapeHtml(item.id)}')" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleChecklistItem('${escapeHtml(item.id)}')" class="mt-0.5 rounded w-4 h-4 shrink-0">
                 <div class="space-y-0.5">
-                    <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 mr-1">${escapeHtml(item.category)}</span>
-                    <span class="text-xs sm:text-sm font-medium ${item.done ? "line-through text-slate-400" : "text-slate-800"}">${escapeHtml(item.title)}</span>
+                    <span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F2ECE0] text-[#554840] mr-1">${escapeHtml(item.category)}</span>
+                    <span class="text-xs sm:text-sm font-medium ${item.done ? "line-through text-[#786B61]" : "text-[#3B312B]"}">${escapeHtml(item.title)}</span>
                 </div>
             </label>
             ${item.custom ? `
-                <button onclick="deleteChecklistItem('${escapeHtml(item.id)}')" title="刪除此項目" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition shrink-0">
-                    <i class="ph-bold ph-x text-sm"></i>
+                <button onclick="deleteChecklistItem('${escapeHtml(item.id)}')" title="刪除此項目" aria-label="刪除此待辦項目" class="text-[#786B61] hover:text-[#A24A3C] p-1 rounded-lg transition shrink-0">
+                    <i class="ph ph-x text-sm"></i>
                 </button>
             ` : ""}
         </div>
@@ -756,15 +756,15 @@ function renderFaqSection() {
     if (!faqEl || !Array.isArray(window.SPECIAL_SELECTION_FAQS)) return;
 
     faqEl.innerHTML = window.SPECIAL_SELECTION_FAQS.map((item, idx) => `
-        <details class="group rounded-2xl border border-slate-200 bg-white overflow-hidden" ${idx === 0 ? "open" : ""}>
-            <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer list-none font-bold text-sm text-slate-900 hover:bg-slate-50 transition">
-                <span class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-extrabold flex items-center justify-center shrink-0">Q${idx + 1}</span>
+        <details class="group rounded-xl border border-[#E3DAC9] bg-[#FCF9F2] overflow-hidden" ${idx === 0 ? "open" : ""}>
+            <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer list-none font-bold text-sm text-[#3B312B] hover:bg-[#F7F3EB] transition">
+                <span class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-[#F3EBE0] text-[#735438] border border-[#D9C7B0] text-xs font-serif font-bold flex items-center justify-center shrink-0">Q${idx + 1}</span>
                     <span>${escapeHtml(item.q)}</span>
                 </span>
-                <i class="ph-bold ph-caret-down text-slate-400 group-open:rotate-180 transition-transform shrink-0"></i>
+                <i class="ph ph-caret-down text-[#786B61] details-chevron shrink-0"></i>
             </summary>
-            <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+            <div class="px-4 pb-4 pt-3 text-xs sm:text-sm text-[#554840] leading-relaxed border-t border-[#E3DAC9] bg-[#F7F3EB]/60">
                 ${escapeHtml(item.a)}
             </div>
         </details>
