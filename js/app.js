@@ -897,24 +897,18 @@ function renderBrochures() {
                 : `<span class="text-[#786B61] font-medium">草稿</span>`;
 
         return `
-            <article class="paper-card card-hover p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
-                <div class="space-y-2.5 flex-grow min-w-0">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="min-w-0 space-y-1">
-                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#786B61]">
-                                <span class="font-semibold text-[#735438] tabular-nums whitespace-nowrap">${escapeHtml(item.academic_year)} 學年度</span>
-                                <span class="text-[#554840] whitespace-nowrap">${escapeHtml(item.category)}</span>
-                                <span class="whitespace-nowrap">${badgeHtml}</span>
-                                <span class="text-[#786B61] leading-snug">${escapeHtml(item.channel)}</span>
-                            </div>
-                            <h3 class="text-[17px] sm:text-[19px] font-bold text-[#3B312B] leading-snug">
-                                ${escapeHtml(item.school_name)} <span class="text-[#735438]">${escapeHtml(item.department_name)}</span>
-                            </h3>
+            <article class="paper-card card-hover p-5 sm:p-6 flex flex-col lg:flex-row lg:items-stretch justify-between gap-4 lg:gap-6">
+                <div class="space-y-2.5 flex-grow min-w-0 flex flex-col justify-center">
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#786B61]">
+                            <span class="font-semibold text-[#735438] tabular-nums whitespace-nowrap">${escapeHtml(item.academic_year)} 學年度</span>
+                            <span class="text-[#554840] whitespace-nowrap">${escapeHtml(item.category)}</span>
+                            <span class="whitespace-nowrap">${badgeHtml}</span>
+                            <span class="text-[#786B61] leading-snug">${escapeHtml(item.channel)}</span>
                         </div>
-                        <div class="shrink-0 px-3 py-1.5 rounded-lg bg-[#F9F0DE] border border-[#E5CFA4] text-right whitespace-nowrap">
-                            <div class="text-[10px] text-[#7A561E] leading-none">招生名額</div>
-                            <div class="text-sm font-bold text-[#7A561E] tabular-nums leading-tight mt-0.5 font-serif">${escapeHtml(item.quota)} 名</div>
-                        </div>
+                        <h3 class="text-[17px] sm:text-[19px] font-bold text-[#3B312B] leading-snug">
+                            ${escapeHtml(item.school_name)} <span class="text-[#735438]">${escapeHtml(item.department_name)}</span>
+                        </h3>
                     </div>
 
                     <p class="text-xs sm:text-sm text-[#554840] leading-relaxed max-w-[68ch]">
@@ -932,8 +926,12 @@ function renderBrochures() {
                     ` : ""}
                 </div>
 
-                <div class="grid grid-cols-2 lg:flex lg:flex-col items-stretch lg:items-end justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-3.5 lg:pt-0 border-[#E3DAC9]">
-                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium border transition flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                <div class="grid grid-cols-2 lg:flex lg:flex-col lg:justify-center gap-2 lg:w-[152px] shrink-0 border-t lg:border-t-0 lg:border-l pt-3.5 lg:pt-0 lg:pl-5 border-[#E3DAC9]">
+                    <div class="col-span-2 w-full px-3 py-1.5 rounded-lg bg-[#F9F0DE] border border-[#E5CFA4] flex items-center justify-between gap-2 whitespace-nowrap">
+                        <span class="text-[11px] font-medium text-[#7A561E]">招生名額</span>
+                        <span class="text-sm font-bold text-[#7A561E] tabular-nums font-serif">${escapeHtml(item.quota)} 名</span>
+                    </div>
+                    <button onclick="toggleBookmarkById('${escapeHtml(String(item.id))}')" class="w-full min-h-[38px] px-3 py-2 rounded-lg text-xs font-medium border transition flex items-center justify-center gap-1.5 whitespace-nowrap ${
                         saved
                             ? "bg-[#F9F0DE] border-[#D4A359] text-[#7A561E]"
                             : "btn-secondary"
@@ -941,8 +939,9 @@ function renderBrochures() {
                         <i class="${saved ? "ph-fill text-[#D4A359]" : "ph"} ph-bookmark-simple text-sm"></i>
                         <span>${saved ? "已收藏志願" : "加入志願"}</span>
                     </button>
-                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="btn-wood min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap">
-                        <i class="ph ph-file-text text-base"></i> 檢視簡章
+                    <button onclick="openBrochureModal('${escapeHtml(String(item.id))}')" class="btn-wood w-full min-h-[38px] px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i class="ph ph-file-text text-sm"></i>
+                        <span>檢視簡章</span>
                     </button>
                 </div>
             </article>
